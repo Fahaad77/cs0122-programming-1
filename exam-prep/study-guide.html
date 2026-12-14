@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Final Exam Study Guide | CS0122</title>
+  <link rel="stylesheet" href="deck.css">
+  <script src="deck.js" defer></script>
+</head>
+<body>
+<div class="viewer">
+  <header class="toolbar">
+    <a href="../index.html#final-exam">← Course home</a>
+    <div>
+      <a href="study-guide.md">Markdown</a>
+      <button type="button" data-overview>Slides</button>
+      <button type="button" data-notes>Presenter</button>
+      <button type="button" data-fullscreen>Fullscreen</button>
+      <button type="button" data-help aria-label="Keyboard shortcuts">?</button>
+    </div>
+  </header>
+  <main class="stage" tabindex="-1" aria-label="Final Exam Study Guide">
+    <section class="slide cover">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Final Exam Study Guide</span></header>
+      <div class="slide-body"><div class="cover-layout"><div><p class="kicker">CS0122 · Programming 1</p><h1>Final Exam Study Guide</h1><p class="lead">Prepare to write Java code from the first console program through arrays and matrices.</p></div><svg class="cover-art" viewBox="0 0 330 244" role="img" aria-label="A console block leading to the three cells of an array">
+  <rect x="17" y="18" width="296" height="114" rx="16" fill="#17392f" stroke="#8adcb8" stroke-width="2"/>
+  <path d="M49 66l19 12-19 12m34 0h32" fill="none" stroke="#a5ebcc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M164 134v30m-14-14 14 14 14-14" fill="none" stroke="#a5ebcc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#d6f6e6" font-family="monospace" font-size="25" text-anchor="middle">
+    <rect x="17" y="179" width="90" height="46" rx="8" fill="#244d40" stroke="#8adcb8"/><text x="62" y="210">0</text>
+    <rect x="120" y="179" width="90" height="46" rx="8" fill="#244d40" stroke="#8adcb8"/><text x="165" y="210">1</text>
+    <rect x="223" y="179" width="90" height="46" rx="8" fill="#244d40" stroke="#8adcb8"/><text x="268" y="210">2</text>
+  </g>
+</svg></div></div>
+      <footer class="slide-footer">01 / 08</footer>
+      <template>Tell students that the exam asks them to write code. Use this guide to organize revision, then switch to the Code Review for implementation patterns.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Final Exam Study Guide</span></header>
+      <div class="slide-body"><p class="kicker">Scope</p><h2>Four areas to study</h2><ol class="track">
+<li><b>Input and output</b>Read values, calculate, format results.</li>
+<li><b>Decisions and loops</b>Branch, validate, repeat, exit.</li>
+<li><b>1D arrays</b>Store, traverse, summarize, search.</li>
+<li><b>2D arrays</b>Traverse rows and columns, update cells.</li>
+</ol><p class="takeaway" data-reveal>Write each pattern from memory, then test it with values that exercise its boundaries.</p></div>
+      <footer class="slide-footer">02 / 08</footer>
+      <template>Ask students to name one pattern they can already write in each area. Give them a moment before revealing the study advice.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Final Exam Study Guide</span></header>
+      <div class="slide-body"><p class="kicker">Java basics</p><h2>From input to output</h2><div class="grid "><article class="card "><h3>Set up</h3><p>Match the class name to the filename. Write <code>main</code> and create a <code>Scanner</code>.</p></article><article class="card blue"><h3>Choose types</h3><p><code>int</code> for counts, <code>double</code> for decimals, <code>String</code> for text, and <code>boolean</code> for flags.</p></article><article class="card amber"><h3>Calculate</h3><p>Review constants, arithmetic, increment, remainder, and casting. Cast before dividing integer values.</p></article><article class="card "><h3>Display</h3><p>Label results. Use <code>printf</code> with <code>%.2f</code> for two decimal places.</p></article></div></div>
+      <footer class="slide-footer">03 / 08</footer>
+      <template>Briefly model compiling a class with javac and running it with java. Ask why casting after dividing fails to restore the fractional part.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Final Exam Study Guide</span></header>
+      <div class="slide-body"><p class="kicker">Control flow</p><h2>Pick a loop that fits the job</h2><div class="grid three"><article class="card "><h3><code>for</code></h3><p>Use a known count, such as one product per iteration or one pass over an array.</p></article><article class="card blue"><h3><code>while</code></h3><p>Retry invalid input or read until a sentinel value arrives.</p></article><article class="card amber"><h3><code>do-while</code></h3><p>Display the menu at least once and stop when the exit choice is entered.</p></article></div><p class="takeaway">Review <code>if/else</code> for ranges and <code>switch</code> for exact choices. Trace what <code>break</code>, <code>continue</code>, and <code>return</code> do.</p></div>
+      <footer class="slide-footer">04 / 08</footer>
+      <template>Use the classroom menu example. Trace a valid option, an invalid choice, and quit. Point out that break in a switch can leave only the switch.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Final Exam Study Guide</span></header>
+      <div class="slide-body"><p class="kicker">One-dimensional arrays</p><h2>Know the position and the value</h2><div class="grid "><figure class="card"><h3>Four stored values</h3><div class="cell-row index" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span></div>
+<div class="cell-row" role="img" aria-label="Index 0 holds 61, index 1 holds 75, index 2 holds 84, index 3 holds 93"><span>61</span><span class="marked">75</span><span>84</span><span>93</span></div>
+<p><code>marks[1]</code> reads the second value.</p></figure><article class="card blue"><h3>Patterns to review</h3><p>Read, update, and traverse. Calculate totals, averages, and min/max. Practice first-match search, frequency, copying, and reversing.</p></article></div><p class="takeaway">Use <code>i &lt; marks.length</code>. The last index is <code>marks.length - 1</code>.</p></div>
+      <footer class="slide-footer">05 / 08</footer>
+      <template>Distinguish a student number from an array index. Ask students to convert student 2 to index 1, then explain when an enhanced for loop is enough.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Final Exam Study Guide</span></header>
+      <div class="slide-body"><p class="kicker">Two-dimensional arrays</p><h2>Think in rows and columns</h2><div class="grid "><article class="card "><h3>Row totals</h3><p>Loop over rows first. Reset the row total before visiting its columns.</p></article><article class="card blue"><h3>Column totals</h3><p>Loop over columns first. Visit that column in every row.</p></article></div><p class="takeaway">Validate both coordinates before updating a cell. For a rectangular matrix, cell count is rows × columns.</p><p class="takeaway" data-reveal>Review <code>Arrays</code> printing, copying, sorting, searching, comparing, and filling. Use deep operations for nested arrays.</p></div>
+      <footer class="slide-footer">06 / 08</footer>
+      <template>Use a 2 by 3 example on the board. Ask students which loop changes direction between the row report and the column report.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Final Exam Study Guide</span></header>
+      <div class="slide-body"><p class="kicker">Study routine</p><h2>Work from a blank file</h2><div class="grid three"><article class="card "><h3>1. Write and run</h3><p>Start with a class, input, one decision, and one loop. Predict the output before running.</p></article><article class="card blue"><h3>2. Trace a traversal</h3><p>Record the index, current value, running total, count, and search result.</p></article><article class="card amber"><h3>3. Assemble a program</h3><p>Keep the array outside the menu. Add one operation at a time and test every menu choice.</p></article></div><p class="takeaway">Compile with <code>javac StudentCard.java</code> and run with <code>java StudentCard</code>. Fix the first compiler error before chasing later ones.</p></div>
+      <footer class="slide-footer">07 / 08</footer>
+      <template>Have students identify one specific pattern they will rewrite without looking. Emphasize that a repeat report should produce the same count after an unchanged state.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Final Exam Study Guide</span></header>
+      <div class="slide-body"><p class="kicker">Before submission</p><h2>Test boundaries and state</h2><div class="grid "><article class="card "><h3>Input and indexes</h3><p>Try both range endpoints, an invalid value, and the first and last array positions.</p></article><article class="card blue"><h3>Reports and search</h3><p>Try zero qualifying values. Check min/max with all-negative inputs, repeated targets, and an absent target.</p></article><article class="card amber"><h3>Menu and updates</h3><p>Test a valid update, an invalid choice, a repeated report, and exit.</p></article><article class="card "><h3>Class examples</h3><p><a href="../weeks/week06/lab/index.html">Repeating menu</a> · <a href="../weeks/week09/lab/index.html">Array operations</a> · <a href="../weeks/week10/lab/index.html">Matrices</a> · <a href="../weeks/week11/lab/index.html">Grade manager</a>.</p></article></div><p class="takeaway"><a href="code-review.html">Open the Java Code Review</a> to revisit the patterns one at a time.</p></div>
+      <footer class="slide-footer">08 / 08</footer>
+      <template>Run a boundary case and a normal case for one chosen program. Ask students what should stay the same if a menu action rejects an invalid value.</template>
+    </section>
+  </main>
+  <nav class="controls" aria-label="Slide controls">
+    <button type="button" data-previous aria-label="Previous slide">← Previous</button>
+    <div class="progress" role="progressbar" aria-label="Presentation progress" aria-valuemin="1" aria-valuenow="1"><span></span></div>
+    <span class="position" data-position>1 / 8</span>
+    <button type="button" data-next aria-label="Next slide or reveal">Next →</button>
+  </nav>
+</div>
+<p class="visually-hidden" data-status role="status"></p>
+<dialog id="overview" aria-labelledby="overview-title">
+  <header><h2 id="overview-title">Slides</h2><form method="dialog"><button>Close</button></form></header>
+  <ol></ol>
+</dialog>
+<dialog id="presenter" aria-labelledby="presenter-title">
+  <header><h2 id="presenter-title">Presenter notes</h2><form method="dialog"><button>Close</button></form></header>
+  <h3 data-note-title></h3>
+  <p data-note-text></p>
+  <footer><button type="button" data-presenter-prev>Previous slide</button><span data-note-count></span><button type="button" data-presenter-next>Next slide</button></footer>
+</dialog>
+<dialog id="help" aria-labelledby="help-title">
+  <header><h2 id="help-title">Keyboard shortcuts</h2><form method="dialog"><button>Close</button></form></header>
+  <ul>
+    <li>← or →, ↑ or ↓, and Page Up or Page Down to move</li>
+    <li>Space to advance or reveal, Shift + Space to go back</li>
+    <li>Home or End to jump to the first or last slide</li>
+    <li>F for fullscreen, O for overview, N for presenter notes</li>
+    <li>Escape to close a panel or exit fullscreen</li>
+  </ul>
+</dialog>
+</body>
+</html>

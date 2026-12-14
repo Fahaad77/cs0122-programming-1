@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java Code Review | CS0122</title>
+  <link rel="stylesheet" href="deck.css">
+  <script src="deck.js" defer></script>
+</head>
+<body>
+<div class="viewer">
+  <header class="toolbar">
+    <a href="../index.html#final-exam">← Course home</a>
+    <div>
+      <a href="code-review.md">Markdown</a>
+      <button type="button" data-overview>Slides</button>
+      <button type="button" data-notes>Presenter</button>
+      <button type="button" data-fullscreen>Fullscreen</button>
+      <button type="button" data-help aria-label="Keyboard shortcuts">?</button>
+    </div>
+  </header>
+  <main class="stage" tabindex="-1" aria-label="Java Code Review">
+    <section class="slide cover">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><div class="cover-layout"><div><p class="kicker">CS0122 · Programming 1</p><h1>Java Code Review</h1><p class="lead">Short, annotated examples for writing console programs through one- and two-dimensional arrays.</p></div><svg class="cover-art" viewBox="0 0 330 244" role="img" aria-label="A console block leading to the three cells of an array">
+  <rect x="17" y="18" width="296" height="114" rx="16" fill="#17392f" stroke="#8adcb8" stroke-width="2"/>
+  <path d="M49 66l19 12-19 12m34 0h32" fill="none" stroke="#a5ebcc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M164 134v30m-14-14 14 14 14-14" fill="none" stroke="#a5ebcc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#d6f6e6" font-family="monospace" font-size="25" text-anchor="middle">
+    <rect x="17" y="179" width="90" height="46" rx="8" fill="#244d40" stroke="#8adcb8"/><text x="62" y="210">0</text>
+    <rect x="120" y="179" width="90" height="46" rx="8" fill="#244d40" stroke="#8adcb8"/><text x="165" y="210">1</text>
+    <rect x="223" y="179" width="90" height="46" rx="8" fill="#244d40" stroke="#8adcb8"/><text x="268" y="210">2</text>
+  </g>
+</svg></div></div>
+      <footer class="slide-footer">01 / 29</footer>
+      <template>Use the study guide to plan revision. The Markdown version preserves all examples as continuous snippets, including full runnable programs.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Input and output</p><h2>Read values with Scanner</h2><div class="grid code-layout"><pre><code><span class="kw">import</span> java.util.Scanner;
+
+<span class="kw">public</span> <span class="kw">class</span> OrderLabel {
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> main(String[] args) {
+        Scanner input = <span class="kw">new</span> Scanner(System.in);
+
+        String customer = input.nextLine();
+        <span class="kw">int</span> quantity = input.nextInt();
+        <span class="kw">double</span> unitPrice = input.nextDouble();
+
+        System.out.println(<span class="literal">&quot;Customer: &quot;</span> + customer);
+        System.out.printf(<span class="literal">&quot;Subtotal: %.2f SAR%n&quot;</span>, unitPrice * quantity);
+        input.close();
+    }
+}</code></pre><div class="stack"><article class="card blue"><h3>Match the class and file name.</h3><p>Read a whole line for the customer, then numeric tokens for quantity and unit price.</p></article></div></div></div>
+      <footer class="slide-footer">02 / 29</footer>
+      <template>Use next() for one word. After a number, consume the rest of its line before reading a name on the next line.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Expressions</p><h2>Calculate, cast, and format</h2><div class="grid code-layout"><pre><code><span class="kw">final</span> <span class="kw">double</span> VAT_RATE = <span class="literal">0.15</span>;
+<span class="kw">double</span> subtotal = <span class="literal">18.50</span>;
+<span class="kw">double</span> vat = subtotal * VAT_RATE;
+System.out.printf(<span class="literal">&quot;Total: %.2f SAR%n&quot;</span>, subtotal + vat);
+
+<span class="kw">int</span> sum = <span class="literal">17</span>;
+<span class="kw">int</span> count = <span class="literal">4</span>;
+<span class="kw">double</span> average = (<span class="kw">double</span>) sum / count;
+System.out.printf(<span class="literal">&quot;Average: %.2f%n&quot;</span>, average);
+
+<span class="kw">int</span> code = <span class="literal">583</span>;
+<span class="kw">int</span> hundreds = code / <span class="literal">100</span>;
+<span class="kw">int</span> tens = (code / <span class="literal">10</span>) % <span class="literal">10</span>;
+<span class="kw">int</span> units = code % <span class="literal">10</span>;
+System.out.println(hundreds + <span class="literal">&quot; &quot;</span> + tens + <span class="literal">&quot; &quot;</span> + units);</code></pre><div class="stack"><article class="card blue"><h3>Convert before dividing.</h3><p>With two integers, 17 / 4 evaluates to 4. Casting the sum before division preserves the fraction.</p></article></div></div></div>
+      <footer class="slide-footer">03 / 29</footer>
+      <template>Connect remainder to divisibility and the last digit. Walk through each digit of 583.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Selection</p><h2>Evaluate the first true branch</h2><div class="grid code-layout"><pre><code><span class="kw">if</span> (score &lt; <span class="literal">0</span> || score &gt; <span class="literal">100</span>) {
+    System.out.println(<span class="literal">&quot;Invalid score&quot;</span>);
+} <span class="kw">else</span> <span class="kw">if</span> (score &gt;= <span class="literal">80</span>) {
+    System.out.println(<span class="literal">&quot;High score&quot;</span>);
+} <span class="kw">else</span> <span class="kw">if</span> (score &gt;= <span class="literal">60</span>) {
+    System.out.println(<span class="literal">&quot;Pass&quot;</span>);
+} <span class="kw">else</span> {
+    System.out.println(<span class="literal">&quot;Fail&quot;</span>);
+}</code></pre><div class="stack"><article class="card blue"><h3>Check the valid range first.</h3><p>The else-if ladder chooses a single label. Order the high thresholds before lower ones.</p></article></div></div></div>
+      <footer class="slide-footer">04 / 29</footer>
+      <template>Given an integer score, walk through 100, 60, and 101. Ask which conditions are reached.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Selection</p><h2>Choose an exact menu action</h2><div class="grid code-layout"><pre><code><span class="kw">switch</span> (choice) {
+    <span class="kw">case</span> <span class="literal">1</span>:
+        System.out.println(<span class="literal">&quot;View status&quot;</span>);
+        <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="literal">0</span>:
+        System.out.println(<span class="literal">&quot;Goodbye&quot;</span>);
+        <span class="kw">break</span>;
+    <span class="kw">default</span>:
+        System.out.println(<span class="literal">&quot;Invalid choice&quot;</span>);
+}</code></pre><div class="stack"><article class="card blue"><h3>Use default for other choices.</h3><p>In a traditional switch, break ends the case. The enclosing loop can keep running.</p></article></div></div></div>
+      <footer class="slide-footer">05 / 29</footer>
+      <template>Given an integer choice, trace choice 1, an unknown value, and choice 0. A bare return in main ends the program.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Loops</p><h2>Repeat a known number of times</h2><div class="grid code-layout"><pre><code><span class="kw">for</span> (<span class="kw">int</span> item = <span class="literal">1</span>; item &lt;= <span class="literal">4</span>; item++) {
+    System.out.println(<span class="literal">&quot;Item &quot;</span> + item);
+}</code></pre><div class="stack"><article class="card blue"><h3>Check the starting value and endpoint.</h3><p>The counter begins at 1 and this loop prints four lines, including Item 4.</p></article></div></div></div>
+      <footer class="slide-footer">06 / 29</footer>
+      <template>Compare a one-based item number to an array loop, which normally starts at 0.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Loops</p><h2>Retry inputs and repeat menus · 1/2</h2><div class="grid code-layout"><pre><code><span class="kw">int</span> quantity = input.nextInt();
+<span class="kw">while</span> (quantity &lt; <span class="literal">1</span> || quantity &gt; <span class="literal">5</span>) {
+    System.out.print(<span class="literal">&quot;Enter 1 to 5: &quot;</span>);
+    quantity = input.nextInt();
+}
+
+<span class="kw">int</span> choice;
+<span class="kw">do</span> {
+    System.out.print(<span class="literal">&quot;1. Show quantity, 0. Exit: &quot;</span>);
+    choice = input.nextInt();
+    <span class="kw">switch</span> (choice) {
+        <span class="kw">case</span> <span class="literal">1</span>:
+            System.out.println(quantity);
+            <span class="kw">break</span>;
+        <span class="kw">case</span> <span class="literal">0</span>:
+            <span class="kw">break</span>;
+        <span class="kw">default</span>:</code></pre><div class="stack"><article class="card blue"><h3>Read again inside the loop.</h3><p>Use while to validate the range. Use do-while to display the menu once before checking for exit.</p></article><p class="takeaway">Part 1 of 2. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
+      <footer class="slide-footer">07 / 29</footer>
+      <template>Assume an existing Scanner input. Trace a rejected quantity, a valid quantity, and menu choice zero.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Loops</p><h2>Retry inputs and repeat menus · 2/2</h2><div class="grid code-layout"><pre><code>            System.out.println(<span class="literal">&quot;Invalid choice&quot;</span>);
+    }
+} <span class="kw">while</span> (choice != <span class="literal">0</span>);</code></pre><div class="stack"><article class="card blue"><h3>Read again inside the loop.</h3><p>Use while to validate the range. Use do-while to display the menu once before checking for exit.</p></article><p class="takeaway">Part 2 of 2. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
+      <footer class="slide-footer">08 / 29</footer>
+      <template>Assume an existing Scanner input. Trace a rejected quantity, a valid quantity, and menu choice zero.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Loops</p><h2>Stop on a sentinel</h2><div class="grid code-layout"><pre><code><span class="kw">int</span> accepted = <span class="literal">0</span>;
+<span class="kw">while</span> (<span class="kw">true</span>) {
+    <span class="kw">int</span> value = input.nextInt();
+    <span class="kw">if</span> (value == -<span class="literal">1</span>) {
+        <span class="kw">break</span>;
+    }
+    <span class="kw">if</span> (value == <span class="literal">0</span>) {
+        <span class="kw">continue</span>;
+    }
+    accepted++;
+}
+System.out.println(accepted);</code></pre><div class="stack"><article class="card blue"><h3>Check stop and skip before counting.</h3><p>Here −1 stops the loop, and zero skips the increment. Every iteration reads a fresh value.</p></article></div></div></div>
+      <footer class="slide-footer">09 / 29</footer>
+      <template>Assume a Scanner input. Trace 4, 0, 5, −1. The final count is 2.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Nested loops</p><h2>Build a grid one row at a time</h2><div class="grid code-layout"><pre><code><span class="kw">for</span> (<span class="kw">int</span> row = <span class="literal">1</span>; row &lt;= <span class="literal">2</span>; row++) {
+    <span class="kw">for</span> (<span class="kw">int</span> col = <span class="literal">1</span>; col &lt;= <span class="literal">3</span>; col++) {
+        System.out.printf(<span class="literal">&quot;%4d&quot;</span>, row * col);
+    }
+    System.out.println();
+}</code></pre><div class="stack"><article class="card blue"><h3>Print a newline after the inner loop.</h3><p>The outer loop chooses a row. The inner loop fills the columns for that row.</p></article></div></div></div>
+      <footer class="slide-footer">10 / 29</footer>
+      <template>Ask how many products print and which values appear on row 2.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Arrays</p><h2>Read, update, and traverse</h2><div class="grid code-layout"><pre><code><span class="kw">int</span>[] readings = <span class="kw">new</span> <span class="kw">int</span>[<span class="literal">3</span>];
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="literal">0</span>; i &lt; readings.length; i++) {
+    readings[i] = input.nextInt();
+}
+readings[<span class="literal">0</span>] = <span class="literal">12</span>;
+
+<span class="kw">for</span> (<span class="kw">int</span> reading : readings) {
+    System.out.println(reading);
+}</code></pre><div class="stack"><article class="card blue"><h3>Use indexes when positions matter.</h3><p>The indexed loop stores input. The enhanced loop reads each value directly.</p></article></div></div></div>
+      <footer class="slide-footer">11 / 29</footer>
+      <template>Assume a Scanner input. Explain why assigning to the enhanced-loop variable would leave the integer in the array unchanged.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Statistics and search</p><h2>Summarize and find the first match · 1/2</h2><div class="grid code-layout"><pre><code><span class="kw">int</span> sum = <span class="literal">0</span>;
+<span class="kw">int</span> min = values[<span class="literal">0</span>];
+<span class="kw">int</span> max = values[<span class="literal">0</span>];
+<span class="kw">int</span> matches = <span class="literal">0</span>;
+<span class="kw">for</span> (<span class="kw">int</span> value : values) {
+    sum += value;
+    <span class="kw">if</span> (value &lt; min) {
+        min = value;
+    }
+    <span class="kw">if</span> (value &gt; max) {
+        max = value;
+    }
+    <span class="kw">if</span> (value == target) {
+        matches++;
+    }
+}
+<span class="kw">double</span> average = (<span class="kw">double</span>) sum / values.length;</code></pre><div class="stack"><article class="card blue"><h3>A count and a first match answer different questions.</h3><p>Initialize min and max from the first value. A first-match search can stop on a hit.</p></article><p class="takeaway">Part 1 of 2. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
+      <footer class="slide-footer">12 / 29</footer>
+      <template>Assume a nonempty values array and a target. With all-negative data, initializing max to zero can give the wrong result.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Statistics and search</p><h2>Summarize and find the first match · 2/2</h2><div class="grid code-layout"><pre><code>System.out.printf(<span class="literal">&quot;Sum %d, min %d, max %d, average %.2f%n&quot;</span>, sum, min, max, average);
+
+<span class="kw">int</span> firstIndex = -<span class="literal">1</span>;
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="literal">0</span>; i &lt; values.length; i++) {
+    <span class="kw">if</span> (values[i] == target) {
+        firstIndex = i;
+        <span class="kw">break</span>;
+    }
+}
+System.out.printf(<span class="literal">&quot;First index %d, matches %d%n&quot;</span>, firstIndex, matches);</code></pre><div class="stack"><article class="card blue"><h3>A count and a first match answer different questions.</h3><p>Initialize min and max from the first value. A first-match search can stop on a hit.</p></article><p class="takeaway">Part 2 of 2. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
+      <footer class="slide-footer">13 / 29</footer>
+      <template>Assume a nonempty values array and a target. With all-negative data, initializing max to zero can give the wrong result.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Copy and reverse</p><h2>Map a reverse copy</h2><div class="grid code-layout"><pre><code><span class="kw">int</span>[] reversed = <span class="kw">new</span> <span class="kw">int</span>[values.length];
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="literal">0</span>; i &lt; values.length; i++) {
+    reversed[i] = values[values.length - <span class="literal">1</span> - i];
+}</code></pre><div class="stack"><article class="card blue"><h3>Allocate a separate array.</h3><p>Destination index i reads source index length − 1 − i. The original order is preserved.</p></article></div></div></div>
+      <footer class="slide-footer">14 / 29</footer>
+      <template>Given values, trace source indexes 3, 2, 1, 0 for a four-element array.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Array capacity</p><h2>Track how many values are stored · 1/2</h2><div class="grid code-layout"><pre><code><span class="kw">int</span>[] history = <span class="kw">new</span> <span class="kw">int</span>[<span class="literal">4</span>];
+<span class="kw">int</span> used = <span class="literal">0</span>;
+<span class="kw">while</span> (used &lt; history.length) {
+    <span class="kw">int</span> value = input.nextInt();
+    <span class="kw">if</span> (value == <span class="literal">0</span>) {
+        <span class="kw">break</span>;
+    }
+    <span class="kw">if</span> (value &lt; <span class="literal">1</span> || value &gt; <span class="literal">9</span>) {
+        System.out.println(<span class="literal">&quot;Try again&quot;</span>);
+        <span class="kw">continue</span>;
+    }
+    history[used] = value;
+    used++;
+}</code></pre><div class="stack"><article class="card blue"><h3>Use the count as the next index.</h3><p>Store and increment only after validation. Traverse up to used when reporting the history.</p></article><p class="takeaway">Part 1 of 2. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
+      <footer class="slide-footer">15 / 29</footer>
+      <template>Assume a Scanner input. Explain how to reset this history inside a round loop.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Array capacity</p><h2>Track how many values are stored · 2/2</h2><div class="grid code-layout"><pre><code><span class="kw">for</span> (<span class="kw">int</span> i = <span class="literal">0</span>; i &lt; used; i++) {
+    System.out.println(history[i]);
+}</code></pre><div class="stack"><article class="card blue"><h3>Use the count as the next index.</h3><p>Store and increment only after validation. Traverse up to used when reporting the history.</p></article><p class="takeaway">Part 2 of 2. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
+      <footer class="slide-footer">16 / 29</footer>
+      <template>Assume a Scanner input. Explain how to reset this history inside a round loop.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Matrices</p><h2>Total rows, columns, and all cells · 1/2</h2><div class="grid code-layout"><pre><code><span class="kw">int</span>[][] grid = {{<span class="literal">2</span>, <span class="literal">1</span>, <span class="literal">3</span>}, {<span class="literal">4</span>, <span class="literal">0</span>, <span class="literal">5</span>}};
+<span class="kw">int</span> grandTotal = <span class="literal">0</span>;
+
+<span class="kw">for</span> (<span class="kw">int</span> row = <span class="literal">0</span>; row &lt; grid.length; row++) {
+    <span class="kw">int</span> rowTotal = <span class="literal">0</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> col = <span class="literal">0</span>; col &lt; grid[row].length; col++) {
+        rowTotal += grid[row][col];
+    }
+    grandTotal += rowTotal;
+    System.out.println(<span class="literal">&quot;Row &quot;</span> + (row + <span class="literal">1</span>) + <span class="literal">&quot; total: &quot;</span> + rowTotal);
+}</code></pre><div class="stack"><article class="card blue"><h3>Reset each subtotal in its own outer loop.</h3><p>The example matrix has row totals 6 and 9, column totals 6, 1, and 8, and overall average 2.50.</p></article><p class="takeaway">Part 1 of 2. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
+      <footer class="slide-footer">17 / 29</footer>
+      <template>Discuss the nonempty rectangular matrix assumption. Trace the first row total and the last column total.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Matrices</p><h2>Total rows, columns, and all cells · 2/2</h2><div class="grid code-layout"><pre><code><span class="kw">for</span> (<span class="kw">int</span> col = <span class="literal">0</span>; col &lt; grid[<span class="literal">0</span>].length; col++) {
+    <span class="kw">int</span> columnTotal = <span class="literal">0</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> row = <span class="literal">0</span>; row &lt; grid.length; row++) {
+        columnTotal += grid[row][col];
+    }
+    System.out.println(<span class="literal">&quot;Column &quot;</span> + (col + <span class="literal">1</span>) + <span class="literal">&quot; total: &quot;</span> + columnTotal);
+}
+
+<span class="kw">int</span> cells = grid.length * grid[<span class="literal">0</span>].length;
+System.out.printf(<span class="literal">&quot;Grand total %d, average %.2f%n&quot;</span>, grandTotal, (<span class="kw">double</span>) grandTotal / cells);</code></pre><div class="stack"><article class="card blue"><h3>Reset each subtotal in its own outer loop.</h3><p>The example matrix has row totals 6 and 9, column totals 6, 1, and 8, and overall average 2.50.</p></article><p class="takeaway">Part 2 of 2. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
+      <footer class="slide-footer">18 / 29</footer>
+      <template>Discuss the nonempty rectangular matrix assumption. Trace the first row total and the last column total.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Matrix search</p><h2>Stop at the first matching cell · 1/2</h2><div class="grid code-layout"><pre><code><span class="kw">int</span> foundRow = -<span class="literal">1</span>;
+<span class="kw">int</span> foundCol = -<span class="literal">1</span>;
+<span class="kw">for</span> (<span class="kw">int</span> row = <span class="literal">0</span>; row &lt; grid.length &amp;&amp; foundRow == -<span class="literal">1</span>; row++) {
+    <span class="kw">for</span> (<span class="kw">int</span> col = <span class="literal">0</span>; col &lt; grid[row].length; col++) {
+        <span class="kw">if</span> (grid[row][col] == <span class="literal">0</span>) {
+            foundRow = row;
+            foundCol = col;
+            <span class="kw">break</span>;
+        }
+    }
+}
+<span class="kw">if</span> (foundRow &gt;= <span class="literal">0</span>) {</code></pre><div class="stack"><article class="card blue"><h3>Store both indexes.</h3><p>The inner break stops only that loop. The outer condition checks whether a row was found.</p></article><p class="takeaway">Part 1 of 2. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
+      <footer class="slide-footer">19 / 29</footer>
+      <template>Use the matrix from the previous slide. Its first zero is at row index 1, column index 1.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Matrix search</p><h2>Stop at the first matching cell · 2/2</h2><div class="grid code-layout"><pre><code>    System.out.printf(<span class="literal">&quot;Row %d, column %d%n&quot;</span>, foundRow + <span class="literal">1</span>, foundCol + <span class="literal">1</span>);
+} <span class="kw">else</span> {
+    System.out.println(<span class="literal">&quot;No zero found&quot;</span>);
+}</code></pre><div class="stack"><article class="card blue"><h3>Store both indexes.</h3><p>The inner break stops only that loop. The outer condition checks whether a row was found.</p></article><p class="takeaway">Part 2 of 2. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
+      <footer class="slide-footer">20 / 29</footer>
+      <template>Use the matrix from the previous slide. Its first zero is at row index 1, column index 1.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Arrays utilities</p><h2>Copy, sort, search, compare, and fill</h2><div class="grid code-layout"><pre><code><span class="kw">int</span>[] numbers = {<span class="literal">7</span>, <span class="literal">2</span>, <span class="literal">9</span>};
+<span class="kw">int</span>[] sorted = Arrays.copyOf(numbers, numbers.length);
+Arrays.sort(sorted);
+System.out.println(Arrays.toString(sorted));
+System.out.println(Arrays.binarySearch(sorted, <span class="literal">7</span>) &gt;= <span class="literal">0</span>);
+System.out.println(Arrays.equals(numbers, sorted));
+
+<span class="kw">int</span>[] placeholders = <span class="kw">new</span> <span class="kw">int</span>[<span class="literal">3</span>];
+Arrays.fill(placeholders, -<span class="literal">1</span>);
+System.out.println(Arrays.toString(placeholders));</code></pre><div class="stack"><article class="card blue"><h3>Binary search needs sorted data.</h3><p>Sort the copy to keep the original order. A negative search result means the target is absent.</p></article></div></div></div>
+      <footer class="slide-footer">21 / 29</footer>
+      <template>Use import java.util.Arrays. When duplicates exist, binarySearch can return any matching index.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Sorting</p><h2>Sort values using comparisons</h2><div class="grid code-layout"><pre><code><span class="kw">int</span>[] numbers = {<span class="literal">7</span>, <span class="literal">2</span>, <span class="literal">9</span>};
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="literal">0</span>; i &lt; numbers.length - <span class="literal">1</span>; i++) {
+    <span class="kw">for</span> (<span class="kw">int</span> j = i + <span class="literal">1</span>; j &lt; numbers.length; j++) {
+        <span class="kw">if</span> (numbers[i] &gt; numbers[j]) {
+            <span class="kw">int</span> temporary = numbers[i];
+            numbers[i] = numbers[j];
+            numbers[j] = temporary;
+        }
+    }
+}
+System.out.println(Arrays.toString(numbers));</code></pre><div class="stack"><article class="card blue"><h3>Save one value while swapping.</h3><p>When a smaller value appears, exchange it with the current value. After the inner loop, the smallest remaining value is in place.</p></article></div></div></div>
+      <footer class="slide-footer">22 / 29</footer>
+      <template>Trace the first outer pass using 7, 2, 9. The import for this output is java.util.Arrays.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Arrays utilities</p><h2>Sort and compare matrix rows</h2><div class="grid code-layout"><pre><code><span class="kw">int</span>[][] scores = {{<span class="literal">6</span>, <span class="literal">2</span>}, {<span class="literal">1</span>, <span class="literal">4</span>}};
+<span class="kw">for</span> (<span class="kw">int</span>[] row : scores) {
+    Arrays.sort(row);
+}
+<span class="kw">int</span>[][] expected = {{<span class="literal">2</span>, <span class="literal">6</span>}, {<span class="literal">1</span>, <span class="literal">4</span>}};
+System.out.println(Arrays.deepToString(scores));
+System.out.println(Arrays.deepEquals(scores, expected));</code></pre><div class="stack"><article class="card blue"><h3>Use deep operations for nested arrays.</h3><p>Sorting a row updates that inner array. Compare matrix values with deepEquals.</p></article></div></div></div>
+      <footer class="slide-footer">23 / 29</footer>
+      <template>Use import java.util.Arrays. To fill a matrix or make an independent copy, process each row separately.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Worked program</p><h2>Put menu state and reports together · 1/5</h2><div class="grid code-layout"><pre><code><span class="kw">import</span> java.util.Scanner;
+
+<span class="kw">public</span> <span class="kw">class</span> LockerTracker {
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> main(String[] args) {
+        Scanner input = <span class="kw">new</span> Scanner(System.in);
+        <span class="kw">int</span>[] lockers = <span class="kw">new</span> <span class="kw">int</span>[<span class="literal">4</span>];
+        <span class="kw">int</span> choice;
+
+        <span class="kw">do</span> {
+            System.out.println(<span class="literal">&quot;1. List lockers&quot;</span>);
+            System.out.println(<span class="literal">&quot;2. Change locker status&quot;</span>);</code></pre><div class="stack"><article class="card blue"><h3>Keep the array outside the menu.</h3><p>A report starts its counters fresh. A valid update persists into the next menu iteration.</p></article><p class="takeaway">Part 1 of 5. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
+      <footer class="slide-footer">24 / 29</footer>
+      <template>Walk through the locker tracker in sequence. Show the full runnable program from the Markdown link.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Worked program</p><h2>Put menu state and reports together · 2/5</h2><div class="grid code-layout"><pre><code>            System.out.println(<span class="literal">&quot;0. Exit&quot;</span>);
+            choice = input.nextInt();
+
+            <span class="kw">switch</span> (choice) {
+                <span class="kw">case</span> <span class="literal">1</span>: {
+                    <span class="kw">int</span> free = <span class="literal">0</span>;
+                    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="literal">0</span>; i &lt; lockers.length; i++) {
+                        String status = lockers[i] == <span class="literal">0</span> ? <span class="literal">&quot;Free&quot;</span> : <span class="literal">&quot;In use&quot;</span>;
+                        System.out.println((i + <span class="literal">1</span>) + <span class="literal">&quot;. &quot;</span> + status);
+                        <span class="kw">if</span> (lockers[i] == <span class="literal">0</span>) {
+                            free++;</code></pre><div class="stack"><article class="card blue"><h3>Keep the array outside the menu.</h3><p>A report starts its counters fresh. A valid update persists into the next menu iteration.</p></article><p class="takeaway">Part 2 of 5. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
+      <footer class="slide-footer">25 / 29</footer>
+      <template>Walk through the locker tracker in sequence. Show the full runnable program from the Markdown link.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Worked program</p><h2>Put menu state and reports together · 3/5</h2><div class="grid code-layout"><pre><code>                        }
+                    }
+                    System.out.println(<span class="literal">&quot;Free lockers: &quot;</span> + free);
+                    <span class="kw">break</span>;
+                }
+                <span class="kw">case</span> <span class="literal">2</span>: {
+                    System.out.print(<span class="literal">&quot;Locker number: &quot;</span>);
+                    <span class="kw">int</span> number = input.nextInt();
+                    <span class="kw">if</span> (number &lt; <span class="literal">1</span> || number &gt; lockers.length) {
+                        System.out.println(<span class="literal">&quot;Invalid locker&quot;</span>);
+                        <span class="kw">break</span>;</code></pre><div class="stack"><article class="card blue"><h3>Keep the array outside the menu.</h3><p>A report starts its counters fresh. A valid update persists into the next menu iteration.</p></article><p class="takeaway">Part 3 of 5. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
+      <footer class="slide-footer">26 / 29</footer>
+      <template>Walk through the locker tracker in sequence. Show the full runnable program from the Markdown link.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Worked program</p><h2>Put menu state and reports together · 4/5</h2><div class="grid code-layout"><pre><code>                    }
+
+                    System.out.print(<span class="literal">&quot;0 = Free, 1 = In use: &quot;</span>);
+                    <span class="kw">int</span> status = input.nextInt();
+                    <span class="kw">while</span> (status &lt; <span class="literal">0</span> || status &gt; <span class="literal">1</span>) {
+                        System.out.print(<span class="literal">&quot;Enter 0 or 1: &quot;</span>);
+                        status = input.nextInt();
+                    }
+                    lockers[number - <span class="literal">1</span>] = status;
+                    <span class="kw">break</span>;
+                }</code></pre><div class="stack"><article class="card blue"><h3>Keep the array outside the menu.</h3><p>A report starts its counters fresh. A valid update persists into the next menu iteration.</p></article><p class="takeaway">Part 4 of 5. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
+      <footer class="slide-footer">27 / 29</footer>
+      <template>Walk through the locker tracker in sequence. Show the full runnable program from the Markdown link.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Worked program</p><h2>Put menu state and reports together · 5/5</h2><div class="grid code-layout"><pre><code>                <span class="kw">case</span> <span class="literal">0</span>:
+                    System.out.println(<span class="literal">&quot;Goodbye&quot;</span>);
+                    <span class="kw">break</span>;
+                <span class="kw">default</span>:
+                    System.out.println(<span class="literal">&quot;Invalid choice&quot;</span>);
+            }
+        } <span class="kw">while</span> (choice != <span class="literal">0</span>);
+
+        input.close();
+    }
+}</code></pre><div class="stack"><article class="card blue"><h3>Keep the array outside the menu.</h3><p>A report starts its counters fresh. A valid update persists into the next menu iteration.</p></article><p class="takeaway">Part 5 of 5. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
+      <footer class="slide-footer">28 / 29</footer>
+      <template>Walk through the locker tracker in sequence. Show the full runnable program from the Markdown link.</template>
+    </section>
+    <section class="slide">
+      <header class="slide-header"><span>CS0122 / PROGRAMMING 1</span><span>Java Code Review</span></header>
+      <div class="slide-body"><p class="kicker">Final checks</p><h2>Trace once, then run the code</h2><div class="grid "><article class="card "><h3>Check the data</h3><p>Try one normal case and one boundary case. Track the value at each index.</p></article><article class="card blue"><h3>Check the state</h3><p>Run a report twice with the same data, then update one value and check it again.</p></article></div><p class="takeaway"><a href="study-guide.html">Return to the Final Exam Study Guide</a> or open the <a href="code-review.md">full Markdown review</a>.</p></div>
+      <footer class="slide-footer">29 / 29</footer>
+      <template>Choose a failing edge case from a classroom example and have students explain the fix before running it.</template>
+    </section>
+  </main>
+  <nav class="controls" aria-label="Slide controls">
+    <button type="button" data-previous aria-label="Previous slide">← Previous</button>
+    <div class="progress" role="progressbar" aria-label="Presentation progress" aria-valuemin="1" aria-valuenow="1"><span></span></div>
+    <span class="position" data-position>1 / 29</span>
+    <button type="button" data-next aria-label="Next slide or reveal">Next →</button>
+  </nav>
+</div>
+<p class="visually-hidden" data-status role="status"></p>
+<dialog id="overview" aria-labelledby="overview-title">
+  <header><h2 id="overview-title">Slides</h2><form method="dialog"><button>Close</button></form></header>
+  <ol></ol>
+</dialog>
+<dialog id="presenter" aria-labelledby="presenter-title">
+  <header><h2 id="presenter-title">Presenter notes</h2><form method="dialog"><button>Close</button></form></header>
+  <h3 data-note-title></h3>
+  <p data-note-text></p>
+  <footer><button type="button" data-presenter-prev>Previous slide</button><span data-note-count></span><button type="button" data-presenter-next>Next slide</button></footer>
+</dialog>
+<dialog id="help" aria-labelledby="help-title">
+  <header><h2 id="help-title">Keyboard shortcuts</h2><form method="dialog"><button>Close</button></form></header>
+  <ul>
+    <li>← or →, ↑ or ↓, and Page Up or Page Down to move</li>
+    <li>Space to advance or reveal, Shift + Space to go back</li>
+    <li>Home or End to jump to the first or last slide</li>
+    <li>F for fullscreen, O for overview, N for presenter notes</li>
+    <li>Escape to close a panel or exit fullscreen</li>
+  </ul>
+</dialog>
+</body>
+</html>
