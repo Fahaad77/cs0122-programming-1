@@ -1,106 +1,89 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1" name="viewport"/>
-  <title>Final Exam Study Guide | CS0122</title>
-  <link href="deck.css" rel="stylesheet"/>
-  <script defer="" src="deck.js?v=2"></script>
-  <meta content="#1c355e" name="theme-color"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Final Exam Study Guide | CS0122</title>
+<link href="deck.css?v=3" rel="stylesheet"/>
+<script defer="" src="deck.js?v=2"></script>
+<meta content="#1c355e" name="theme-color"/>
 </head>
 <body>
-<main class="deck dark-chrome" aria-label="Final Exam Study Guide">
-    <section aria-labelledby="title-1" class="slide title" data-label="CS0122 · Programming 1">
-
-<div class="slide-body"><p class="kicker">CS0122 · Programming 1</p><h1 id="title-1">Final Exam Study Guide</h1><p class="lead frag">Prepare to write Java code from the first console program through arrays and matrices.</p><noscript><p class="lead">Enable JavaScript for slide navigation, or <a style="color: inherit" href="study-guide.md">open the Markdown version</a>.</p></noscript></div>
-
+<main aria-label="Final Exam Study Guide" class="deck dark-chrome">
+<section aria-labelledby="title-1" class="slide title" data-label="CS0122 · Programming 1">
+<div class="slide-body"><p class="kicker">CS0122 · Programming 1</p><h1 id="title-1">Final Exam Study Guide</h1><p class="lead frag">Prepare to write Java code from the first console program through arrays and matrices.</p><noscript><p class="lead">Enable JavaScript for slide navigation, or <a href="study-guide.md" style="color: inherit">open the Markdown version</a>.</p></noscript></div>
 <aside class="notes" hidden=""><p>Tell students that the exam asks them to write code. Use this guide to organize revision, then switch to the Code Review for implementation patterns.</p></aside>
 </section>
-    <section aria-labelledby="title-2" class="slide" data-label="Four areas to study" hidden>
-
-<div class="slide-body"><p class="kicker">Scope</p><h2 id="title-2">Four areas to study</h2><ol class="flow">
+<section aria-labelledby="title-2" class="slide editorial" data-label="Four areas to study" hidden="">
+<div class="slide-body"><p class="kicker">Scope</p><h2 id="title-2">Four areas to study</h2><p class="lead">Build up from short console programs to code that processes an entire matrix.</p><ol class="flow">
 <li class="step teal frag"><b>Input and output</b>Read values, calculate, format results.</li>
 <li class="step cyan frag"><b>Decisions and loops</b>Branch, validate, repeat, exit.</li>
 <li class="step coral frag"><b>1D arrays</b>Store, traverse, summarize, search.</li>
 <li class="step purple frag"><b>2D arrays</b>Traverse rows and columns, update cells.</li>
 </ol><p class="callout frag">Write each pattern from memory, then test it with values that exercise its boundaries.</p></div>
-
 <aside class="notes" hidden=""><p>Ask students to name one pattern they can already write in each area. Give them a moment before revealing the study advice.</p></aside>
 </section>
-    <section aria-labelledby="title-3" class="slide" data-label="From input to output" hidden>
-
-<div class="slide-body"><p class="kicker">Java basics</p><h2 id="title-3">From input to output</h2><div class="grid two"><article class="card teal frag"><h3>Set up</h3><p>Match the class name to the filename. Write <code>main</code> and create a <code>Scanner</code>.</p></article><article class="card cyan frag"><h3>Choose types</h3><p><code>int</code> for counts, <code>double</code> for decimals, <code>String</code> for text, and <code>boolean</code> for flags.</p></article><article class="card coral frag"><h3>Calculate</h3><p>Review constants, arithmetic, increment, remainder, and casting. Cast before dividing integer values.</p></article><article class="card purple frag"><h3>Display</h3><p>Label results. Use <code>printf</code> with <code>%.2f</code> for two decimal places.</p></article></div></div>
-
+<section aria-labelledby="title-3" class="slide editorial" data-label="From input to output" hidden="">
+<div class="slide-body"><p class="kicker">Java basics</p><h2 id="title-3">From input to output</h2><p class="lead">Make each step clear enough to write from a blank file and test with known input.</p><div class="grid two"><article class="card teal frag"><h3>Set up</h3><p>Match the class name to the filename. Write <code>main</code> and create a <code>Scanner</code>.</p></article><article class="card cyan frag"><h3>Choose types</h3><p><code>int</code> for counts, <code>double</code> for decimals, <code>String</code> for text, and <code>boolean</code> for flags.</p></article><article class="card coral frag"><h3>Calculate</h3><p>Review constants, arithmetic, increment, remainder, and casting. Cast before dividing integer values.</p></article><article class="card purple frag"><h3>Display</h3><p>Label results. Use <code>printf</code> with <code>%.2f</code> for two decimal places.</p></article></div><p class="callout teal frag">Use <code>next()</code> for one word and <code>nextLine()</code> when the input can contain spaces.</p></div>
 <aside class="notes" hidden=""><p>Briefly model compiling a class with javac and running it with java. Ask why casting after dividing fails to restore the fractional part.</p></aside>
 </section>
-    <section aria-labelledby="title-4" class="slide" data-label="Pick a loop that fits the job" hidden>
-
-<div class="slide-body"><p class="kicker">Control flow</p><h2 id="title-4">Pick a loop that fits the job</h2><div class="grid three"><article class="card teal frag"><h3><code>for</code></h3><p>Use a known count, such as one product per iteration or one pass over an array.</p></article><article class="card cyan frag"><h3><code>while</code></h3><p>Retry invalid input or read until a sentinel value arrives.</p></article><article class="card coral frag"><h3><code>do-while</code></h3><p>Display the menu at least once and stop when the exit choice is entered.</p></article></div><p class="takeaway">Review <code>if/else</code> for ranges and <code>switch</code> for exact choices. Trace what <code>break</code>, <code>continue</code>, and <code>return</code> do.</p></div>
-
+<section aria-labelledby="title-4" class="slide editorial" data-label="Pick a loop that fits the job" hidden="">
+<div class="slide-body"><p class="kicker">Control flow</p><h2 id="title-4">Pick a loop that fits the job</h2><p class="lead">Choose the loop based on what makes the repetition stop.</p><div class="grid three"><article class="card teal frag"><h3><code>for</code></h3><p>Use a known count, such as one product per iteration or one pass over an array.</p></article><article class="card cyan frag"><h3><code>while</code></h3><p>Retry invalid input or read until a sentinel value arrives.</p></article><article class="card coral frag"><h3><code>do-while</code></h3><p>Display the menu at least once and stop when the exit choice is entered.</p></article></div><p class="callout teal">Review <code>if/else</code> for ranges and <code>switch</code> for exact choices. Trace what <code>break</code>, <code>continue</code>, and <code>return</code> do.</p></div>
 <aside class="notes" hidden=""><p>Use the classroom menu example. Trace a valid option, an invalid choice, and quit. Point out that break in a switch can leave only the switch.</p></aside>
 </section>
-    <section aria-labelledby="title-5" class="slide" data-label="Know the position and the value" hidden>
-
-<div class="slide-body"><p class="kicker">One-dimensional arrays</p><h2 id="title-5">Know the position and the value</h2><div class="grid two"><figure class="card teal"><h3>Four stored values</h3><div aria-hidden="true" class="cell-row index"><span>0</span><span>1</span><span>2</span><span>3</span></div>
+<section aria-labelledby="title-5" class="slide editorial" data-label="Know the position and the value" hidden="">
+<div class="slide-body"><p class="kicker">One-dimensional arrays</p><h2 id="title-5">Know the position and the value</h2><p class="lead">Indexes describe positions. The array values are the data stored at those positions.</p><div class="grid two"><figure class="card teal"><h3>Four stored values</h3><div aria-hidden="true" class="cell-row index"><span>0</span><span>1</span><span>2</span><span>3</span></div>
 <div aria-label="Index 0 holds 61, index 1 holds 75, index 2 holds 84, index 3 holds 93" class="cell-row" role="img"><span>61</span><span class="marked">75</span><span>84</span><span>93</span></div>
-<p><code>marks[1]</code> reads the second value.</p></figure><article class="card cyan"><h3>Patterns to review</h3><p>Read, update, and traverse. Calculate totals, averages, and min/max. Practice first-match search, frequency, copying, and reversing.</p></article></div><p class="takeaway">Use <code>i &lt; marks.length</code>. The last index is <code>marks.length - 1</code>.</p></div>
-
+<p><code>marks[1]</code> reads the second value.</p></figure><article class="card cyan"><h3>Patterns to review</h3><p>Read, update, and traverse. Calculate totals, averages, and min/max. Practice first-match search, frequency, copying, and reversing.</p></article></div><p class="callout teal">Use <code>i &lt; marks.length</code>. The last index is <code>marks.length - 1</code>.</p></div>
 <aside class="notes" hidden=""><p>Distinguish a student number from an array index. Ask students to convert student 2 to index 1, then explain when an enhanced for loop is enough.</p></aside>
 </section>
-    <section aria-labelledby="title-6" class="slide" data-label="Think in rows and columns" hidden>
-
-<div class="slide-body"><p class="kicker">Two-dimensional arrays</p><h2 id="title-6">Think in rows and columns</h2><div class="grid two"><article class="card teal"><h3>Row totals</h3><p>Loop over rows first. Reset the row total before visiting its columns.</p></article><article class="card cyan"><h3>Column totals</h3><p>Loop over columns first. Visit that column in every row.</p></article></div><p class="takeaway">Validate both coordinates before updating a cell. For a rectangular matrix, cell count is rows × columns.</p><p class="callout frag">Review <code>Arrays</code> printing, copying, sorting, searching, comparing, and filling. Use deep operations for nested arrays.</p></div>
-
+<section aria-labelledby="title-6" class="slide editorial" data-label="Think in rows and columns" hidden="">
+<div class="slide-body"><p class="kicker">Two-dimensional arrays</p><h2 id="title-6">Think in rows and columns</h2><p class="lead">Use two indexes for a cell and decide which dimension your report groups by.</p><div class="grid two"><article class="card teal"><h3>Row totals</h3><p>Loop over rows first. Reset the row total before visiting its columns.</p></article><article class="card cyan"><h3>Column totals</h3><p>Loop over columns first. Visit that column in every row.</p></article></div><p class="callout teal">Validate both coordinates before updating a cell. For a rectangular matrix, cell count is rows × columns.</p><p class="callout frag">Review <code>Arrays</code> printing, copying, sorting, searching, comparing, and filling. Use deep operations for nested arrays.</p></div>
 <aside class="notes" hidden=""><p>Use a 2 by 3 example on the board. Ask students which loop changes direction between the row report and the column report.</p></aside>
 </section>
-    <section aria-labelledby="title-7" class="slide" data-label="Work from a blank file" hidden>
-
-<div class="slide-body"><p class="kicker">Study routine</p><h2 id="title-7">Work from a blank file</h2><div class="grid three"><article class="card teal frag"><h3>1. Write and run</h3><p>Start with a class, input, one decision, and one loop. Predict the output before running.</p></article><article class="card cyan frag"><h3>2. Trace a traversal</h3><p>Record the index, current value, running total, count, and search result.</p></article><article class="card coral frag"><h3>3. Assemble a program</h3><p>Keep the array outside the menu. Add one operation at a time and test every menu choice.</p></article></div><p class="takeaway">Compile with <code>javac StudentCard.java</code> and run with <code>java StudentCard</code>. Fix the first compiler error before chasing later ones.</p></div>
-
+<section aria-labelledby="title-7" class="slide editorial" data-label="Work from a blank file" hidden="">
+<div class="slide-body"><p class="kicker">Study routine</p><h2 id="title-7">Work from a blank file</h2><p class="lead">Practice writing, tracing, and testing the same code in that order.</p><div class="grid three"><article class="card teal frag"><h3>1. Write and run</h3><p>Start with a class, input, one decision, and one loop. Predict the output before running.</p></article><article class="card cyan frag"><h3>2. Trace a traversal</h3><p>Record the index, current value, running total, count, and search result.</p></article><article class="card coral frag"><h3>3. Assemble a program</h3><p>Keep the array outside the menu. Add one operation at a time and test every menu choice.</p></article></div><p class="callout teal">Compile with <code>javac StudentCard.java</code> and run with <code>java StudentCard</code>. Fix the first compiler error before chasing later ones.</p></div>
 <aside class="notes" hidden=""><p>Have students identify one specific pattern they will rewrite without looking. Emphasize that a repeat report should produce the same count after an unchanged state.</p></aside>
 </section>
-    <section aria-labelledby="title-8" class="slide" data-label="Test boundaries and state" hidden>
-
-<div class="slide-body"><p class="kicker">Before submission</p><h2 id="title-8">Test boundaries and state</h2><div class="grid two"><article class="card teal"><h3>Input and indexes</h3><p>Try both range endpoints, an invalid value, and the first and last array positions.</p></article><article class="card cyan"><h3>Reports and search</h3><p>Try zero qualifying values. Check min/max with all-negative inputs, repeated targets, and an absent target.</p></article><article class="card coral"><h3>Menu and updates</h3><p>Test a valid update, an invalid choice, a repeated report, and exit.</p></article><article class="card purple"><h3>Class examples</h3><p><a href="../weeks/week06/lab/index.html">Repeating menu</a> · <a href="../weeks/week09/lab/index.html">Array operations</a> · <a href="../weeks/week10/lab/index.html">Matrices</a> · <a href="../weeks/week11/lab/index.html">Grade manager</a>.</p></article></div><p class="takeaway"><a href="code-review.html">Open the Java Code Review</a> to revisit the patterns one at a time.</p></div>
-
+<section aria-labelledby="title-8" class="slide editorial" data-label="Test boundaries and state" hidden="">
+<div class="slide-body"><p class="kicker">Before submission</p><h2 id="title-8">Test boundaries and state</h2><p class="lead">Use inputs that test your conditions and confirm what changes between menu actions.</p><div class="grid two"><article class="card teal"><h3>Input and indexes</h3><p>Try both range endpoints, an invalid value, and the first and last array positions.</p></article><article class="card cyan"><h3>Reports and search</h3><p>Try zero qualifying values. Check min/max with all-negative inputs, repeated targets, and an absent target.</p></article><article class="card coral"><h3>Menu and updates</h3><p>Test a valid update, an invalid choice, a repeated report, and exit.</p></article><article class="card purple"><h3>Class examples</h3><p><a href="../weeks/week06/lab/index.html">Repeating menu</a> · <a href="../weeks/week09/lab/index.html">Array operations</a> · <a href="../weeks/week10/lab/index.html">Matrices</a> · <a href="../weeks/week11/lab/index.html">Grade manager</a>.</p></article></div><p class="callout teal"><a href="code-review.html">Open the Java Code Review</a> to revisit the patterns one at a time.</p></div>
 <aside class="notes" hidden=""><p>Run a boundary case and a normal case for one chosen program. Ask students what should stay the same if a menu action rejects an invalid value.</p></aside>
 </section>
-
-    <footer class="deck-footer" aria-label="Presentation controls">
-      <div class="footer-tools">
-        <a href="../index.html#final-exam">Course home</a>
-        <a href="study-guide.md">Markdown</a>
-        <button type="button" id="presenter">Presenter</button>
-        <button type="button" data-dialog="help" aria-label="Presentation help" title="Help (?)">?</button>
-      </div>
-      <div class="footer-nav">
-        <button type="button" id="previous" aria-label="Previous reveal or slide" title="Previous">←</button>
-        <button type="button" id="position" data-dialog="overview" aria-label="Open slide overview">1 / 8</button>
-        <button type="button" id="next" aria-label="Next slide" title="Next">→</button>
-        <button type="button" id="fullscreen" aria-label="Toggle fullscreen" title="Fullscreen (F)">⛶</button>
-      </div>
-    </footer>
-    <div class="progress" role="progressbar" aria-label="Slide progress" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1"></div>
-    <span class="sr-only" id="announcement" aria-live="polite"></span>
+<footer aria-label="Presentation controls" class="deck-footer">
+<div class="footer-tools">
+<a href="../index.html#final-exam">Course home</a>
+<a href="study-guide.md">Markdown</a>
+<button id="presenter" type="button">Presenter</button>
+<button aria-label="Presentation help" data-dialog="help" title="Help (?)" type="button">?</button>
+</div>
+<div class="footer-nav">
+<button aria-label="Previous reveal or slide" id="previous" title="Previous" type="button">←</button>
+<button aria-label="Open slide overview" data-dialog="overview" id="position" type="button">1 / 8</button>
+<button aria-label="Next slide" id="next" title="Next" type="button">→</button>
+<button aria-label="Toggle fullscreen" id="fullscreen" title="Fullscreen (F)" type="button">⛶</button>
+</div>
+</footer>
+<div aria-label="Slide progress" aria-valuemax="8" aria-valuemin="1" aria-valuenow="1" class="progress" role="progressbar"></div>
+<span aria-live="polite" class="sr-only" id="announcement"></span>
 </main>
-
-<dialog id="overview" aria-labelledby="overview-title">
-  <header><h2 id="overview-title">Slide Overview</h2><form method="dialog"><button aria-label="Close overview">×</button></form></header>
-  <nav aria-label="Go to slide"><ol id="slide-links"></ol></nav>
+<dialog aria-labelledby="overview-title" id="overview">
+<header><h2 id="overview-title">Slide Overview</h2><form method="dialog"><button aria-label="Close overview">×</button></form></header>
+<nav aria-label="Go to slide"><ol id="slide-links"></ol></nav>
 </dialog>
-<dialog id="notes-fallback" aria-labelledby="notes-title">
-  <header><h2 id="notes-title">Presenter Notes</h2><form method="dialog"><button aria-label="Close notes">×</button></form></header>
-  <div id="notes-fallback-content"></div>
+<dialog aria-labelledby="notes-title" id="notes-fallback">
+<header><h2 id="notes-title">Presenter Notes</h2><form method="dialog"><button aria-label="Close notes">×</button></form></header>
+<div id="notes-fallback-content"></div>
 </dialog>
-<dialog id="help" aria-labelledby="help-title">
-  <header><h2 id="help-title">Presentation Controls</h2><form method="dialog"><button aria-label="Close help">×</button></form></header>
-  <dl>
-    <dt>Next reveal or slide</dt><dd>Click or tap the slide, swipe left, or press →, ↓, Page Down, or Space.</dd>
-    <dt>Previous reveal or slide</dt><dd>Swipe right or press ←, ↑, Page Up, or Shift + Space.</dd>
-    <dt>Jump</dt><dd>Click the slide number or press O. Home and End jump to the first and last slides.</dd>
-    <dt>Presenter window</dt><dd>Press N for synchronized notes and navigation.</dd>
-    <dt>Fullscreen</dt><dd>Press F to toggle. Press Escape to exit fullscreen or close a dialog.</dd>
-  </dl>
+<dialog aria-labelledby="help-title" id="help">
+<header><h2 id="help-title">Presentation Controls</h2><form method="dialog"><button aria-label="Close help">×</button></form></header>
+<dl>
+<dt>Next reveal or slide</dt><dd>Click or tap the slide, swipe left, or press →, ↓, Page Down, or Space.</dd>
+<dt>Previous reveal or slide</dt><dd>Swipe right or press ←, ↑, Page Up, or Shift + Space.</dd>
+<dt>Jump</dt><dd>Click the slide number or press O. Home and End jump to the first and last slides.</dd>
+<dt>Presenter window</dt><dd>Press N for synchronized notes and navigation.</dd>
+<dt>Fullscreen</dt><dd>Press F to toggle. Press Escape to exit fullscreen or close a dialog.</dd>
+</dl>
 </dialog>
 </body>
 </html>

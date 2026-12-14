@@ -1,24 +1,29 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1" name="viewport"/>
-  <title>Java Code Review | CS0122</title>
-  <link href="deck.css" rel="stylesheet"/>
-  <script defer="" src="deck.js?v=2"></script>
-  <meta content="#1c355e" name="theme-color"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Java Code Review | CS0122</title>
+<link href="deck.css?v=3" rel="stylesheet"/>
+<script defer="" src="deck.js?v=2"></script>
+<meta content="#1c355e" name="theme-color"/>
 </head>
 <body>
-<main class="deck dark-chrome" aria-label="Java Code Review">
-    <section aria-labelledby="title-1" class="slide title" data-label="CS0122 · Programming 1">
-
-<div class="slide-body"><p class="kicker">CS0122 · Programming 1</p><h1 id="title-1">Java Code Review</h1><p class="lead">Short, annotated examples for writing console programs through one- and two-dimensional arrays.</p><noscript><p class="lead">Enable JavaScript for slide navigation, or <a style="color: inherit" href="code-review.md">open the Markdown version</a>.</p></noscript></div>
-
+<main aria-label="Java Code Review" class="deck dark-chrome">
+<section aria-labelledby="title-1" class="slide title" data-label="CS0122 · Programming 1">
+<div class="slide-body"><p class="kicker">CS0122 · Programming 1</p><h1 id="title-1">Java Code Review</h1><p class="lead">Short, annotated examples for writing console programs through one- and two-dimensional arrays.</p><noscript><p class="lead">Enable JavaScript for slide navigation, or <a href="code-review.md" style="color: inherit">open the Markdown version</a>.</p></noscript></div>
 <aside class="notes" hidden=""><p>Use the study guide to plan revision. The Markdown version preserves all examples as continuous snippets, including full runnable programs.</p></aside>
 </section>
-    <section aria-labelledby="title-2" class="slide" data-label="Read values with Scanner" hidden>
-
-<div class="slide-body"><p class="kicker">Input and output</p><h2 id="title-2">Read values with Scanner</h2><div class="grid code-layout"><pre><code><span class="kw">import</span> java.util.Scanner;
+<section aria-labelledby="title-2" class="slide lesson lesson-dense" data-label="Read values with Scanner" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Input and output</p>
+<h2 id="title-2">Read values with Scanner</h2><p class="lead">Read a full name first, then read the quantity and unit price as numeric tokens.</p>
+</header>
+<div class="grid lesson-grid">
+<figure class="code-panel">
+<figcaption><span>OrderLabel.java</span></figcaption>
+<pre><code><span class="kw">import</span> java.util.Scanner;
 
 <span class="kw">public</span> <span class="kw">class</span> OrderLabel {
     <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> main(String[] args) {
@@ -29,16 +34,29 @@
         <span class="kw">double</span> unitPrice = input.nextDouble();
 
         System.out.println(<span class="literal">"Customer: "</span> + customer);
-        System.out.printf(<span class="literal">"Subtotal: %.2f SAR%n"</span>, unitPrice * quantity);
+        System.out.printf(<span class="literal">"Subtotal: %.2f SAR%n"</span>,
+            unitPrice * quantity);
         input.close();
     }
-}</code></pre><div class="stack"><article class="card teal flat"><h3>Match the class and file name.</h3><p>Read a whole line for the customer, then numeric tokens for quantity and unit price.</p></article></div></div></div>
-
+}</code></pre>
+</figure>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>One scanner, three reads</h3><p><code>nextLine()</code> keeps spaces in the name. <code>nextInt()</code> and <code>nextDouble()</code> read individual tokens.</p></article>
+<table class="trace-table"><caption>Example input</caption><thead><tr><th scope="col">Input</th><th scope="col">Stored as</th></tr></thead><tbody><tr><td>Sara Ali</td><td>customer</td></tr><tr><td>2</td><td>quantity</td></tr><tr><td>12.50</td><td>unitPrice</td></tr></tbody></table>
+</div>
+</div>
+</div>
 <aside class="notes" hidden=""><p>Use next() for one word. After a number, consume the rest of its line before reading a name on the next line.</p></aside>
 </section>
-    <section aria-labelledby="title-3" class="slide" data-label="Calculate, cast, and format" hidden>
-
-<div class="slide-body"><p class="kicker">Expressions</p><h2 id="title-3">Calculate, cast, and format</h2><div class="grid code-layout"><pre><code><span class="kw">final</span> <span class="kw">double</span> VAT_RATE = <span class="literal">0.15</span>;
+<section aria-labelledby="title-3" class="slide lesson lesson-dense" data-label="Calculate, cast, and format" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Expressions</p>
+<h2 id="title-3">Calculate, cast, and format</h2><p class="lead">Use decimal arithmetic for prices and integer operations to extract digits.</p>
+</header>
+<div class="grid lesson-grid">
+<figure class="code-panel">
+<figcaption><span>Expressions inside main</span></figcaption>
+<pre><code><span class="kw">final</span> <span class="kw">double</span> VAT_RATE = <span class="literal">0.15</span>;
 <span class="kw">double</span> subtotal = <span class="literal">18.50</span>;
 <span class="kw">double</span> vat = subtotal * VAT_RATE;
 System.out.printf(<span class="literal">"Total: %.2f SAR%n"</span>, subtotal + vat);
@@ -52,13 +70,25 @@ System.out.printf(<span class="literal">"Average: %.2f%n"</span>, average);
 <span class="kw">int</span> hundreds = code / <span class="literal">100</span>;
 <span class="kw">int</span> tens = (code / <span class="literal">10</span>) % <span class="literal">10</span>;
 <span class="kw">int</span> units = code % <span class="literal">10</span>;
-System.out.println(hundreds + <span class="literal">" "</span> + tens + <span class="literal">" "</span> + units);</code></pre><div class="stack"><article class="card teal flat"><h3>Convert before dividing.</h3><p>With two integers, 17 / 4 evaluates to 4. Casting the sum before division preserves the fraction.</p></article></div></div></div>
-
+System.out.println(hundreds + <span class="literal">" "</span> + tens + <span class="literal">" "</span> + units);</code></pre>
+</figure>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Cast before division</h3><p><code>(double) sum / count</code> gives a decimal result. Casting <code>sum / count</code> afterward cannot recover the fraction.</p></article>
+<table class="trace-table"><caption>Trace the expressions</caption><thead><tr><th scope="col">Expression</th><th scope="col">Result</th></tr></thead><tbody><tr><td><code>17 / 4</code></td><td>4</td></tr><tr><td><code>(double) 17 / 4</code></td><td>4.25</td></tr><tr><td><code>583 % 10</code></td><td>3</td></tr></tbody></table>
+</div>
+</div>
+</div>
 <aside class="notes" hidden=""><p>Connect remainder to divisibility and the last digit. Walk through each digit of 583.</p></aside>
 </section>
-    <section aria-labelledby="title-4" class="slide" data-label="Evaluate the first true branch" hidden>
-
-<div class="slide-body"><p class="kicker">Selection</p><h2 id="title-4">Evaluate the first true branch</h2><div class="grid code-layout"><pre><code><span class="kw">if</span> (score &lt; <span class="literal">0</span> || score &gt; <span class="literal">100</span>) {
+<section aria-labelledby="title-4" class="slide lesson" data-label="Evaluate the first true branch" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Selection</p>
+<h2 id="title-4">Evaluate the first true branch</h2><p class="lead">Validate the score before applying the high-score and pass thresholds.</p>
+</header>
+<div class="grid lesson-grid">
+<figure class="code-panel">
+<figcaption><span>An if / else-if ladder</span></figcaption>
+<pre><code><span class="kw">if</span> (score &lt; <span class="literal">0</span> || score &gt; <span class="literal">100</span>) {
     System.out.println(<span class="literal">"Invalid score"</span>);
 } <span class="kw">else</span> <span class="kw">if</span> (score &gt;= <span class="literal">80</span>) {
     System.out.println(<span class="literal">"High score"</span>);
@@ -66,13 +96,25 @@ System.out.println(hundreds + <span class="literal">" "</span> + tens + <span cl
     System.out.println(<span class="literal">"Pass"</span>);
 } <span class="kw">else</span> {
     System.out.println(<span class="literal">"Fail"</span>);
-}</code></pre><div class="stack"><article class="card teal flat"><h3>Check the valid range first.</h3><p>The else-if ladder chooses a single label. Order the high thresholds before lower ones.</p></article></div></div></div>
-
+}</code></pre>
+</figure>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Order the thresholds</h3><p>After the range check, test <code>80</code> before <code>60</code>. Each score reaches exactly one branch.</p></article>
+<table class="trace-table"><caption>Boundary values</caption><thead><tr><th scope="col">Score</th><th scope="col">Printed result</th></tr></thead><tbody><tr><td>101</td><td>Invalid score</td></tr><tr><td>80</td><td>High score</td></tr><tr><td>60</td><td>Pass</td></tr><tr><td>59</td><td>Fail</td></tr></tbody></table>
+</div>
+</div>
+</div>
 <aside class="notes" hidden=""><p>Given an integer score, walk through 100, 60, and 101. Ask which conditions are reached.</p></aside>
 </section>
-    <section aria-labelledby="title-5" class="slide" data-label="Choose an exact menu action" hidden>
-
-<div class="slide-body"><p class="kicker">Selection</p><h2 id="title-5">Choose an exact menu action</h2><div class="grid code-layout"><pre><code><span class="kw">switch</span> (choice) {
+<section aria-labelledby="title-5" class="slide lesson" data-label="Choose an exact menu action" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Selection</p>
+<h2 id="title-5">Choose an exact menu action</h2><p class="lead">Use a switch when each integer choice maps to a specific action.</p>
+</header>
+<div class="grid lesson-grid">
+<figure class="code-panel">
+<figcaption><span>A switch on choice</span></figcaption>
+<pre><code><span class="kw">switch</span> (choice) {
     <span class="kw">case</span> <span class="literal">1</span>:
         System.out.println(<span class="literal">"View status"</span>);
         <span class="kw">break</span>;
@@ -81,27 +123,68 @@ System.out.println(hundreds + <span class="literal">" "</span> + tens + <span cl
         <span class="kw">break</span>;
     <span class="kw">default</span>:
         System.out.println(<span class="literal">"Invalid choice"</span>);
-}</code></pre><div class="stack"><article class="card teal flat"><h3>Use default for other choices.</h3><p>In a traditional switch, break ends the case. The enclosing loop can keep running.</p></article></div></div></div>
-
+}</code></pre>
+</figure>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Know where break goes</h3><p>Each <code>break</code> exits this <code>switch</code>. A surrounding menu loop can still continue.</p></article>
+<table class="trace-table"><caption>Trace the choices</caption><thead><tr><th scope="col">Choice</th><th scope="col">Result</th></tr></thead><tbody><tr><td>1</td><td>View status</td></tr><tr><td>0</td><td>Goodbye</td></tr><tr><td>9</td><td>Invalid choice</td></tr></tbody></table>
+</div>
+</div>
+</div>
 <aside class="notes" hidden=""><p>Given an integer choice, trace choice 1, an unknown value, and choice 0. A bare return in main ends the program.</p></aside>
 </section>
-    <section aria-labelledby="title-6" class="slide" data-label="Repeat a known number of times" hidden>
-
-<div class="slide-body"><p class="kicker">Loops</p><h2 id="title-6">Repeat a known number of times</h2><div class="grid code-layout"><pre><code><span class="kw">for</span> (<span class="kw">int</span> item = <span class="literal">1</span>; item &lt;= <span class="literal">4</span>; item++) {
+<section aria-labelledby="title-6" class="slide lesson" data-label="Repeat a known number of times" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Loops</p>
+<h2 id="title-6">Repeat a known number of times</h2><p class="lead">A counting loop controls how often the statement runs.</p>
+</header>
+<div class="grid lesson-grid">
+<figure class="code-panel">
+<figcaption><span>A four-iteration for loop</span></figcaption>
+<pre><code><span class="kw">for</span> (<span class="kw">int</span> item = <span class="literal">1</span>; item &lt;= <span class="literal">4</span>; item++) {
     System.out.println(<span class="literal">"Item "</span> + item);
-}</code></pre><div class="stack"><article class="card teal flat"><h3>Check the starting value and endpoint.</h3><p>The counter begins at 1 and this loop prints four lines, including Item 4.</p></article></div></div></div>
-
+}</code></pre>
+</figure>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Read the three clauses</h3><p><code>int item = 1</code> sets the first value. <code>item &lt;= 4</code> includes 4. <code>item++</code> moves to the next number.</p></article>
+<table class="trace-table"><caption>Loop trace</caption><thead><tr><th scope="col">Iteration</th><th scope="col">item</th><th scope="col">Output</th></tr></thead><tbody><tr><td>1st</td><td>1</td><td>Item 1</td></tr><tr><td>4th</td><td>4</td><td>Item 4</td></tr><tr><td>Next check</td><td>5</td><td>Loop ends</td></tr></tbody></table>
+</div>
+</div>
+<ol class="flow lesson-flow"><li class="step teal"><strong>Initialize</strong>Set item to 1.</li><li class="step cyan"><strong>Check</strong>Continue while item ≤ 4.</li><li class="step coral"><strong>Run</strong>Print the item.</li><li class="step purple"><strong>Update</strong>Increase item by 1.</li></ol>
+</div>
 <aside class="notes" hidden=""><p>Compare a one-based item number to an array loop, which normally starts at 0.</p></aside>
 </section>
-    <section aria-labelledby="title-7" class="slide" data-label="Retry inputs and repeat menus · 1/2" hidden>
-
-<div class="slide-body"><p class="kicker">Loops</p><h2 id="title-7">Retry inputs and repeat menus · 1/2</h2><div class="grid code-layout"><pre><code><span class="kw">int</span> quantity = input.nextInt();
+<section aria-labelledby="title-7" class="slide lesson" data-label="Retry input until it is valid" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Loops</p>
+<h2 id="title-7">Retry input until it is valid</h2><p class="lead">Use a while loop to keep reading while the quantity is outside the allowed range.</p>
+</header>
+<div class="grid lesson-grid">
+<figure class="code-panel">
+<figcaption><span>Quantity validation</span></figcaption>
+<pre><code><span class="kw">int</span> quantity = input.nextInt();
 <span class="kw">while</span> (quantity &lt; <span class="literal">1</span> || quantity &gt; <span class="literal">5</span>) {
     System.out.print(<span class="literal">"Enter 1 to 5: "</span>);
     quantity = input.nextInt();
-}
-
-<span class="kw">int</span> choice;
+}</code></pre>
+</figure>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Read again inside the loop</h3><p>The next input must replace <code>quantity</code>. Otherwise, an invalid value cannot become valid.</p></article>
+<table class="trace-table"><caption>Sample input sequence</caption><thead><tr><th scope="col">Value read</th><th scope="col">What happens</th></tr></thead><tbody><tr><td>0</td><td>Retry</td></tr><tr><td>8</td><td>Retry</td></tr><tr><td>3</td><td>Accept</td></tr></tbody></table>
+</div>
+</div>
+</div>
+<aside class="notes" hidden=""><p>Assume an existing Scanner input. Trace a rejected quantity, a valid quantity, and menu choice zero.</p></aside>
+</section>
+<section aria-labelledby="title-8" class="slide lesson" data-label="Show the menu at least once" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Loops</p>
+<h2 id="title-8">Show the menu at least once</h2><p class="lead">Use do-while when the menu must be displayed before the exit condition can be checked.</p>
+</header>
+<div class="grid lesson-grid">
+<figure class="code-panel">
+<figcaption><span>Repeating menu</span></figcaption>
+<pre><code><span class="kw">int</span> choice;
 <span class="kw">do</span> {
     System.out.print(<span class="literal">"1. Show quantity, 0. Exit: "</span>);
     choice = input.nextInt();
@@ -111,21 +194,28 @@ System.out.println(hundreds + <span class="literal">" "</span> + tens + <span cl
             <span class="kw">break</span>;
         <span class="kw">case</span> <span class="literal">0</span>:
             <span class="kw">break</span>;
-        <span class="kw">default</span>:</code></pre><div class="stack"><article class="card teal flat"><h3>Read again inside the loop.</h3><p>Use while to validate the range. Use do-while to display the menu once before checking for exit.</p></article><p class="takeaway">Part 1 of 2. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
-
-<aside class="notes" hidden=""><p>Assume an existing Scanner input. Trace a rejected quantity, a valid quantity, and menu choice zero.</p></aside>
-</section>
-    <section aria-labelledby="title-8" class="slide" data-label="Retry inputs and repeat menus · 2/2" hidden>
-
-<div class="slide-body"><p class="kicker">Loops</p><h2 id="title-8">Retry inputs and repeat menus · 2/2</h2><div class="grid code-layout"><pre><code>            System.out.println(<span class="literal">"Invalid choice"</span>);
+        <span class="kw">default</span>:
+            System.out.println(<span class="literal">"Invalid choice"</span>);
     }
-} <span class="kw">while</span> (choice != <span class="literal">0</span>);</code></pre><div class="stack"><article class="card teal flat"><h3>Read again inside the loop.</h3><p>Use while to validate the range. Use do-while to display the menu once before checking for exit.</p></article><p class="takeaway">Part 2 of 2. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
-
+} <span class="kw">while</span> (choice != <span class="literal">0</span>);</code></pre>
+</figure>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Test at the end</h3><p>Choice <code>1</code> shows the validated quantity. Choice <code>0</code> reaches the loop condition and ends the menu.</p></article>
+<table class="trace-table"><caption>Menu trace</caption><thead><tr><th scope="col">Choice</th><th scope="col">Action</th><th scope="col">Repeats?</th></tr></thead><tbody><tr><td>1</td><td>Show quantity</td><td>Yes</td></tr><tr><td>9</td><td>Print error</td><td>Yes</td></tr><tr><td>0</td><td>Exit</td><td>No</td></tr></tbody></table>
+</div>
+</div>
+</div>
 <aside class="notes" hidden=""><p>Assume an existing Scanner input. Trace a rejected quantity, a valid quantity, and menu choice zero.</p></aside>
 </section>
-    <section aria-labelledby="title-9" class="slide" data-label="Stop on a sentinel" hidden>
-
-<div class="slide-body"><p class="kicker">Loops</p><h2 id="title-9">Stop on a sentinel</h2><div class="grid code-layout"><pre><code><span class="kw">int</span> accepted = <span class="literal">0</span>;
+<section aria-labelledby="title-9" class="slide lesson" data-label="Stop on a sentinel" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Loops</p>
+<h2 id="title-9">Stop on a sentinel</h2><p class="lead">Read each number before deciding whether to count it, skip it, or stop.</p>
+</header>
+<div class="grid lesson-grid">
+<figure class="code-panel">
+<figcaption><span>Sentinel-controlled while loop</span></figcaption>
+<pre><code><span class="kw">int</span> accepted = <span class="literal">0</span>;
 <span class="kw">while</span> (<span class="kw">true</span>) {
     <span class="kw">int</span> value = input.nextInt();
     <span class="kw">if</span> (value == -<span class="literal">1</span>) {
@@ -136,24 +226,48 @@ System.out.println(hundreds + <span class="literal">" "</span> + tens + <span cl
     }
     accepted++;
 }
-System.out.println(accepted);</code></pre><div class="stack"><article class="card teal flat"><h3>Check stop and skip before counting.</h3><p>Here −1 stops the loop, and zero skips the increment. Every iteration reads a fresh value.</p></article></div></div></div>
-
+System.out.println(accepted);</code></pre>
+</figure>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Check stop before count</h3><p><code>-1</code> ends the loop. <code>0</code> skips the count. Every other value increments <code>accepted</code>.</p></article>
+<table class="trace-table"><caption>Input 4, 0, 5, −1</caption><thead><tr><th scope="col">Value</th><th scope="col">Count after input</th></tr></thead><tbody><tr><td>4</td><td>1</td></tr><tr><td>0</td><td>1</td></tr><tr><td>5</td><td>2</td></tr><tr><td>−1</td><td>2 · stop</td></tr></tbody></table>
+</div>
+</div>
+</div>
 <aside class="notes" hidden=""><p>Assume a Scanner input. Trace 4, 0, 5, −1. The final count is 2.</p></aside>
 </section>
-    <section aria-labelledby="title-10" class="slide" data-label="Build a grid one row at a time" hidden>
-
-<div class="slide-body"><p class="kicker">Nested loops</p><h2 id="title-10">Build a grid one row at a time</h2><div class="grid code-layout"><pre><code><span class="kw">for</span> (<span class="kw">int</span> row = <span class="literal">1</span>; row &lt;= <span class="literal">2</span>; row++) {
+<section aria-labelledby="title-10" class="slide lesson" data-label="Build a grid one row at a time" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Nested loops</p>
+<h2 id="title-10">Build a grid one row at a time</h2><p class="lead">The outer loop chooses the row. The inner loop prints all columns in that row.</p>
+</header>
+<div class="grid lesson-grid">
+<figure class="code-panel">
+<figcaption><span>A 2 × 3 multiplication grid</span></figcaption>
+<pre><code><span class="kw">for</span> (<span class="kw">int</span> row = <span class="literal">1</span>; row &lt;= <span class="literal">2</span>; row++) {
     <span class="kw">for</span> (<span class="kw">int</span> col = <span class="literal">1</span>; col &lt;= <span class="literal">3</span>; col++) {
         System.out.printf(<span class="literal">"%4d"</span>, row * col);
     }
     System.out.println();
-}</code></pre><div class="stack"><article class="card teal flat"><h3>Print a newline after the inner loop.</h3><p>The outer loop chooses a row. The inner loop fills the columns for that row.</p></article></div></div></div>
-
+}</code></pre>
+</figure>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Break the line after each row</h3><p><code>println()</code> runs after the inner loop. Calling it inside that loop would put each product on its own line.</p></article>
+<table class="trace-table"><caption>Printed grid</caption><thead><tr><th scope="col">Row</th><th scope="col">Column 1</th><th scope="col">Column 2</th><th scope="col">Column 3</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>2</td><td>3</td></tr><tr><td>2</td><td>2</td><td>4</td><td>6</td></tr></tbody></table>
+</div>
+</div>
+</div>
 <aside class="notes" hidden=""><p>Ask how many products print and which values appear on row 2.</p></aside>
 </section>
-    <section aria-labelledby="title-11" class="slide" data-label="Read, update, and traverse" hidden>
-
-<div class="slide-body"><p class="kicker">Arrays</p><h2 id="title-11">Read, update, and traverse</h2><div class="grid code-layout"><pre><code><span class="kw">int</span>[] readings = <span class="kw">new</span> <span class="kw">int</span>[<span class="literal">3</span>];
+<section aria-labelledby="title-11" class="slide lesson" data-label="Read, update, and traverse" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Arrays</p>
+<h2 id="title-11">Read, update, and traverse</h2><p class="lead">Use an index when you need to assign an array element or refer to a position.</p>
+</header>
+<div class="grid lesson-grid">
+<figure class="code-panel">
+<figcaption><span>Readings stored in an int array</span></figcaption>
+<pre><code><span class="kw">int</span>[] readings = <span class="kw">new</span> <span class="kw">int</span>[<span class="literal">3</span>];
 <span class="kw">for</span> (<span class="kw">int</span> i = <span class="literal">0</span>; i &lt; readings.length; i++) {
     readings[i] = input.nextInt();
 }
@@ -161,13 +275,25 @@ readings[<span class="literal">0</span>] = <span class="literal">12</span>;
 
 <span class="kw">for</span> (<span class="kw">int</span> reading : readings) {
     System.out.println(reading);
-}</code></pre><div class="stack"><article class="card teal flat"><h3>Use indexes when positions matter.</h3><p>The indexed loop stores input. The enhanced loop reads each value directly.</p></article></div></div></div>
-
+}</code></pre>
+</figure>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Choose the right traversal</h3><p>The indexed loop writes to <code>readings[i]</code>. The enhanced loop reads each stored value into <code>reading</code>.</p></article>
+<table class="trace-table"><caption>Example input 3, 8, 5</caption><thead><tr><th scope="col">State</th><th scope="col">Array</th></tr></thead><tbody><tr><td>After input</td><td><code>{3, 8, 5}</code></td></tr><tr><td>After updating index 0</td><td><code>{12, 8, 5}</code></td></tr></tbody></table>
+</div>
+</div>
+</div>
 <aside class="notes" hidden=""><p>Assume a Scanner input. Explain why assigning to the enhanced-loop variable would leave the integer in the array unchanged.</p></aside>
 </section>
-    <section aria-labelledby="title-12" class="slide" data-label="Summarize and find the first match · 1/2" hidden>
-
-<div class="slide-body"><p class="kicker">Statistics and search</p><h2 id="title-12">Summarize and find the first match · 1/2</h2><div class="grid code-layout"><pre><code><span class="kw">int</span> sum = <span class="literal">0</span>;
+<section aria-labelledby="title-12" class="slide lesson lesson-dense" data-label="Summarize a nonempty array" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Statistics and search</p>
+<h2 id="title-12">Summarize a nonempty array</h2><p class="lead">Accumulate the total, update the extremes, and count matches in the same traversal.</p>
+</header>
+<div class="grid lesson-grid">
+<figure class="code-panel">
+<figcaption><span>One pass over values</span></figcaption>
+<pre><code><span class="kw">int</span> sum = <span class="literal">0</span>;
 <span class="kw">int</span> min = values[<span class="literal">0</span>];
 <span class="kw">int</span> max = values[<span class="literal">0</span>];
 <span class="kw">int</span> matches = <span class="literal">0</span>;
@@ -183,37 +309,76 @@ readings[<span class="literal">0</span>] = <span class="literal">12</span>;
         matches++;
     }
 }
-<span class="kw">double</span> average = (<span class="kw">double</span>) sum / values.length;</code></pre><div class="stack"><article class="card teal flat"><h3>A count and a first match answer different questions.</h3><p>Initialize min and max from the first value. A first-match search can stop on a hit.</p></article><p class="takeaway">Part 1 of 2. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
-
+<span class="kw">double</span> average = (<span class="kw">double</span>) sum / values.length;</code></pre>
+</figure>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Use an actual starting value</h3><p>Initialize both <code>min</code> and <code>max</code> from <code>values[0]</code>. This gives a valid starting point even when every value is negative.</p></article>
+<table class="trace-table"><caption>Example values −5, −2, −2; target −2</caption><thead><tr><th scope="col">Statistic</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Min and max</td><td>−5 and −2</td></tr><tr><td>Sum and average</td><td>−9 and −3.00</td></tr><tr><td>Matches</td><td>2</td></tr></tbody></table>
+</div>
+</div>
+</div>
 <aside class="notes" hidden=""><p>Assume a nonempty values array and a target. With all-negative data, initializing max to zero can give the wrong result.</p></aside>
 </section>
-    <section aria-labelledby="title-13" class="slide" data-label="Summarize and find the first match · 2/2" hidden>
-
-<div class="slide-body"><p class="kicker">Statistics and search</p><h2 id="title-13">Summarize and find the first match · 2/2</h2><div class="grid code-layout"><pre><code>System.out.printf(<span class="literal">"Sum %d, min %d, max %d, average %.2f%n"</span>, sum, min, max, average);
-
-<span class="kw">int</span> firstIndex = -<span class="literal">1</span>;
+<section aria-labelledby="title-13" class="slide lesson" data-label="Find the first matching index" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Statistics and search</p>
+<h2 id="title-13">Find the first matching index</h2><p class="lead">Scan from index zero and stop at the first hit.</p>
+</header>
+<div class="grid lesson-grid">
+<figure class="code-panel">
+<figcaption><span>Linear search</span></figcaption>
+<pre><code><span class="kw">int</span> firstIndex = -<span class="literal">1</span>;
 <span class="kw">for</span> (<span class="kw">int</span> i = <span class="literal">0</span>; i &lt; values.length; i++) {
     <span class="kw">if</span> (values[i] == target) {
         firstIndex = i;
         <span class="kw">break</span>;
     }
 }
-System.out.printf(<span class="literal">"First index %d, matches %d%n"</span>, firstIndex, matches);</code></pre><div class="stack"><article class="card teal flat"><h3>A count and a first match answer different questions.</h3><p>Initialize min and max from the first value. A first-match search can stop on a hit.</p></article><p class="takeaway">Part 2 of 2. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
-
+System.out.printf(<span class="literal">"First index %d, matches %d%n"</span>,
+    firstIndex, matches);</code></pre>
+</figure>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Return a clear missing result</h3><p>Start <code>firstIndex</code> at <code>-1</code>. Leave it there if the loop finishes without a match.</p></article>
+<table class="trace-table"><caption>Values 4, 9, 9, 2</caption><thead><tr><th scope="col">Target</th><th scope="col">First index</th><th scope="col">Total matches</th></tr></thead><tbody><tr><td>9</td><td>1</td><td>2</td></tr><tr><td>3</td><td>−1</td><td>0</td></tr></tbody></table>
+</div>
+</div>
+</div>
 <aside class="notes" hidden=""><p>Assume a nonempty values array and a target. With all-negative data, initializing max to zero can give the wrong result.</p></aside>
 </section>
-    <section aria-labelledby="title-14" class="slide" data-label="Map a reverse copy" hidden>
-
-<div class="slide-body"><p class="kicker">Copy and reverse</p><h2 id="title-14">Map a reverse copy</h2><div class="grid code-layout"><pre><code><span class="kw">int</span>[] reversed = <span class="kw">new</span> <span class="kw">int</span>[values.length];
+<section aria-labelledby="title-14" class="slide lesson" data-label="Map a reverse copy" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Copy and reverse</p>
+<h2 id="title-14">Map a reverse copy</h2><p class="lead">Build a second array by reading from the far end of the original.</p>
+</header>
+<div class="grid lesson-grid">
+<div class="visual-stack"><figure class="code-panel">
+<figcaption><span>Copy without modifying values</span></figcaption>
+<pre><code><span class="kw">int</span>[] reversed = <span class="kw">new</span> <span class="kw">int</span>[values.length];
 <span class="kw">for</span> (<span class="kw">int</span> i = <span class="literal">0</span>; i &lt; values.length; i++) {
     reversed[i] = values[values.length - <span class="literal">1</span> - i];
-}</code></pre><div class="stack"><article class="card teal flat"><h3>Allocate a separate array.</h3><p>Destination index i reads source index length − 1 − i. The original order is preserved.</p></article></div></div></div>
-
+}</code></pre>
+</figure><figure aria-labelledby="reverse-figure" class="data-figure">
+<figcaption id="reverse-figure">Read the source from right to left</figcaption>
+<div class="data-row"><span>Original</span><ol aria-label="Original array"><li>3</li><li>8</li><li>5</li><li class="active-cell">2</li></ol></div>
+<div class="data-row"><span>Reversed</span><ol aria-label="Reversed copy"><li class="active-cell">2</li><li>5</li><li>8</li><li>3</li></ol></div>
+</figure></div>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Use mirrored indexes</h3><p>Index <code>i</code> in the new array reads <code>values[length - 1 - i]</code>.</p></article>
+<table class="trace-table"><caption>Example values 3, 8, 5, 2</caption><thead><tr><th scope="col">Destination</th><th scope="col">Source</th><th scope="col">Copied value</th></tr></thead><tbody><tr><td>0</td><td>3</td><td>2</td></tr><tr><td>1</td><td>2</td><td>5</td></tr><tr><td>2</td><td>1</td><td>8</td></tr><tr><td>3</td><td>0</td><td>3</td></tr></tbody></table>
+</div>
+</div>
+</div>
 <aside class="notes" hidden=""><p>Given values, trace source indexes 3, 2, 1, 0 for a four-element array.</p></aside>
 </section>
-    <section aria-labelledby="title-15" class="slide" data-label="Track how many values are stored · 1/2" hidden>
-
-<div class="slide-body"><p class="kicker">Array capacity</p><h2 id="title-15">Track how many values are stored · 1/2</h2><div class="grid code-layout"><pre><code><span class="kw">int</span>[] history = <span class="kw">new</span> <span class="kw">int</span>[<span class="literal">4</span>];
+<section aria-labelledby="title-15" class="slide lesson" data-label="Store only accepted values" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Array capacity</p>
+<h2 id="title-15">Store only accepted values</h2><p class="lead">Track the portion of the array that has actually been filled.</p>
+</header>
+<div class="grid lesson-grid">
+<figure class="code-panel">
+<figcaption><span>A history array with capacity four</span></figcaption>
+<pre><code><span class="kw">int</span>[] history = <span class="kw">new</span> <span class="kw">int</span>[<span class="literal">4</span>];
 <span class="kw">int</span> used = <span class="literal">0</span>;
 <span class="kw">while</span> (used &lt; history.length) {
     <span class="kw">int</span> value = input.nextInt();
@@ -226,21 +391,53 @@ System.out.printf(<span class="literal">"First index %d, matches %d%n"</span>, f
     }
     history[used] = value;
     used++;
-}</code></pre><div class="stack"><article class="card teal flat"><h3>Use the count as the next index.</h3><p>Store and increment only after validation. Traverse up to used when reporting the history.</p></article><p class="takeaway">Part 1 of 2. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
-
+}</code></pre>
+</figure>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Use the count as the next index</h3><p>Write to <code>history[used]</code> after validation, then increment <code>used</code>.</p></article>
+<table class="trace-table"><caption>Input 4, 12, 7, 0</caption><thead><tr><th scope="col">Value</th><th scope="col">Action</th><th scope="col">used</th></tr></thead><tbody><tr><td>4</td><td>Store</td><td>1</td></tr><tr><td>12</td><td>Reject</td><td>1</td></tr><tr><td>7</td><td>Store</td><td>2</td></tr><tr><td>0</td><td>Stop</td><td>2</td></tr></tbody></table>
+</div>
+</div>
+</div>
 <aside class="notes" hidden=""><p>Assume a Scanner input. Explain how to reset this history inside a round loop.</p></aside>
 </section>
-    <section aria-labelledby="title-16" class="slide" data-label="Track how many values are stored · 2/2" hidden>
-
-<div class="slide-body"><p class="kicker">Array capacity</p><h2 id="title-16">Track how many values are stored · 2/2</h2><div class="grid code-layout"><pre><code><span class="kw">for</span> (<span class="kw">int</span> i = <span class="literal">0</span>; i &lt; used; i++) {
+<section aria-labelledby="title-16" class="slide lesson" data-label="Print only the stored entries" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Array capacity</p>
+<h2 id="title-16">Print only the stored entries</h2><p class="lead">An array’s length tells you its capacity. The counter tells you how many positions contain accepted input.</p>
+</header>
+<div class="grid lesson-grid">
+<div class="visual-stack"><figure class="code-panel">
+<figcaption><span>Traverse the filled portion</span></figcaption>
+<pre><code><span class="kw">for</span> (<span class="kw">int</span> i = <span class="literal">0</span>; i &lt; used; i++) {
     System.out.println(history[i]);
-}</code></pre><div class="stack"><article class="card teal flat"><h3>Use the count as the next index.</h3><p>Store and increment only after validation. Traverse up to used when reporting the history.</p></article><p class="takeaway">Part 2 of 2. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
-
+}</code></pre>
+</figure><figure aria-labelledby="history-figure" class="data-figure">
+<figcaption id="history-figure">Capacity 4 · Two accepted values</figcaption>
+<ol aria-label="The first two slots are used" class="storage-cells">
+<li class="active-cell"><span>Index 0</span><b>4</b></li>
+<li class="active-cell"><span>Index 1</span><b>7</b></li>
+<li><span>Index 2</span><b>Unused</b></li>
+<li><span>Index 3</span><b>Unused</b></li>
+</ol>
+</figure></div>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Stop at used</h3><p>The condition <code>i &lt; used</code> prints the accepted values. Looping to <code>history.length</code> would also print unused slots.</p></article>
+<table class="trace-table"><caption>Following the previous example</caption><thead><tr><th scope="col">Index</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead><tbody><tr><td>Stored</td><td>4</td><td>7</td><td>—</td><td>—</td></tr><tr><td>Printed</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr></tbody></table>
+</div>
+</div>
+</div>
 <aside class="notes" hidden=""><p>Assume a Scanner input. Explain how to reset this history inside a round loop.</p></aside>
 </section>
-    <section aria-labelledby="title-17" class="slide" data-label="Total rows, columns, and all cells · 1/2" hidden>
-
-<div class="slide-body"><p class="kicker">Matrices</p><h2 id="title-17">Total rows, columns, and all cells · 1/2</h2><div class="grid code-layout"><pre><code><span class="kw">int</span>[][] grid = {{<span class="literal">2</span>, <span class="literal">1</span>, <span class="literal">3</span>}, {<span class="literal">4</span>, <span class="literal">0</span>, <span class="literal">5</span>}};
+<section aria-labelledby="title-17" class="slide lesson" data-label="Total each matrix row" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Matrices</p>
+<h2 id="title-17">Total each matrix row</h2><p class="lead">Keep one row fixed while visiting each column in that row.</p>
+</header>
+<div class="grid lesson-grid">
+<figure class="code-panel">
+<figcaption><span>Row totals and grand total</span></figcaption>
+<pre><code><span class="kw">int</span>[][] grid = {{<span class="literal">2</span>, <span class="literal">1</span>, <span class="literal">3</span>}, {<span class="literal">4</span>, <span class="literal">0</span>, <span class="literal">5</span>}};
 <span class="kw">int</span> grandTotal = <span class="literal">0</span>;
 
 <span class="kw">for</span> (<span class="kw">int</span> row = <span class="literal">0</span>; row &lt; grid.length; row++) {
@@ -250,28 +447,54 @@ System.out.printf(<span class="literal">"First index %d, matches %d%n"</span>, f
     }
     grandTotal += rowTotal;
     System.out.println(<span class="literal">"Row "</span> + (row + <span class="literal">1</span>) + <span class="literal">" total: "</span> + rowTotal);
-}</code></pre><div class="stack"><article class="card teal flat"><h3>Reset each subtotal in its own outer loop.</h3><p>The example matrix has row totals 6 and 9, column totals 6, 1, and 8, and overall average 2.50.</p></article><p class="takeaway">Part 1 of 2. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
-
+}</code></pre>
+</figure>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Reset the row subtotal</h3><p>Declare <code>rowTotal</code> inside the outer loop. Add each finished subtotal to <code>grandTotal</code>.</p></article>
+<table class="trace-table"><caption>Matrix row totals</caption><thead><tr><th scope="col">Row</th><th scope="col">Values</th><th scope="col">Total</th></tr></thead><tbody><tr><td>1</td><td>2, 1, 3</td><td>6</td></tr><tr><td>2</td><td>4, 0, 5</td><td>9</td></tr><tr><td>All</td><td>6 cells</td><td>15</td></tr></tbody></table>
+</div>
+</div>
+</div>
 <aside class="notes" hidden=""><p>Discuss the nonempty rectangular matrix assumption. Trace the first row total and the last column total.</p></aside>
 </section>
-    <section aria-labelledby="title-18" class="slide" data-label="Total rows, columns, and all cells · 2/2" hidden>
-
-<div class="slide-body"><p class="kicker">Matrices</p><h2 id="title-18">Total rows, columns, and all cells · 2/2</h2><div class="grid code-layout"><pre><code><span class="kw">for</span> (<span class="kw">int</span> col = <span class="literal">0</span>; col &lt; grid[<span class="literal">0</span>].length; col++) {
+<section aria-labelledby="title-18" class="slide lesson" data-label="Total columns and find the average" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Matrices</p>
+<h2 id="title-18">Total columns and find the average</h2><p class="lead">Hold the column fixed while visiting each row, then use the number of cells for the overall average.</p>
+</header>
+<div class="grid lesson-grid">
+<figure class="code-panel">
+<figcaption><span>Column totals and matrix average</span></figcaption>
+<pre><code><span class="kw">for</span> (<span class="kw">int</span> col = <span class="literal">0</span>; col &lt; grid[<span class="literal">0</span>].length; col++) {
     <span class="kw">int</span> columnTotal = <span class="literal">0</span>;
     <span class="kw">for</span> (<span class="kw">int</span> row = <span class="literal">0</span>; row &lt; grid.length; row++) {
         columnTotal += grid[row][col];
     }
-    System.out.println(<span class="literal">"Column "</span> + (col + <span class="literal">1</span>) + <span class="literal">" total: "</span> + columnTotal);
+    System.out.println(<span class="literal">"Column "</span>
+        + (col + <span class="literal">1</span>) + <span class="literal">" total: "</span> + columnTotal);
 }
 
 <span class="kw">int</span> cells = grid.length * grid[<span class="literal">0</span>].length;
-System.out.printf(<span class="literal">"Grand total %d, average %.2f%n"</span>, grandTotal, (<span class="kw">double</span>) grandTotal / cells);</code></pre><div class="stack"><article class="card teal flat"><h3>Reset each subtotal in its own outer loop.</h3><p>The example matrix has row totals 6 and 9, column totals 6, 1, and 8, and overall average 2.50.</p></article><p class="takeaway">Part 2 of 2. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
-
+System.out.printf(<span class="literal">"Grand total %d, average %.2f%n"</span>,
+    grandTotal, (<span class="kw">double</span>) grandTotal / cells);</code></pre>
+</figure>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Count the cells</h3><p>For this rectangle, the cell count is <code>grid.length * grid[0].length</code>. Divide <code>grandTotal</code> by that count.</p></article>
+<table class="trace-table"><caption>From the same matrix</caption><thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Column totals</td><td>6, 1, 8</td></tr><tr><td>Grand total</td><td>15</td></tr><tr><td>Average per cell</td><td>2.50</td></tr></tbody></table>
+</div>
+</div>
+</div>
 <aside class="notes" hidden=""><p>Discuss the nonempty rectangular matrix assumption. Trace the first row total and the last column total.</p></aside>
 </section>
-    <section aria-labelledby="title-19" class="slide" data-label="Stop at the first matching cell · 1/2" hidden>
-
-<div class="slide-body"><p class="kicker">Matrix search</p><h2 id="title-19">Stop at the first matching cell · 1/2</h2><div class="grid code-layout"><pre><code><span class="kw">int</span> foundRow = -<span class="literal">1</span>;
+<section aria-labelledby="title-19" class="slide lesson" data-label="Find the first matching cell" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Matrix search</p>
+<h2 id="title-19">Find the first matching cell</h2><p class="lead">Search in row order and record both indexes when you find the target.</p>
+</header>
+<div class="grid lesson-grid">
+<figure class="code-panel">
+<figcaption><span>Nested search for a zero</span></figcaption>
+<pre><code><span class="kw">int</span> foundRow = -<span class="literal">1</span>;
 <span class="kw">int</span> foundCol = -<span class="literal">1</span>;
 <span class="kw">for</span> (<span class="kw">int</span> row = <span class="literal">0</span>; row &lt; grid.length &amp;&amp; foundRow == -<span class="literal">1</span>; row++) {
     <span class="kw">for</span> (<span class="kw">int</span> col = <span class="literal">0</span>; col &lt; grid[row].length; col++) {
@@ -281,23 +504,51 @@ System.out.printf(<span class="literal">"Grand total %d, average %.2f%n"</span>,
             <span class="kw">break</span>;
         }
     }
-}
-<span class="kw">if</span> (foundRow &gt;= <span class="literal">0</span>) {</code></pre><div class="stack"><article class="card teal flat"><h3>Store both indexes.</h3><p>The inner break stops only that loop. The outer condition checks whether a row was found.</p></article><p class="takeaway">Part 1 of 2. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
-
+}</code></pre>
+</figure>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Stop both levels safely</h3><p><code>break</code> leaves the inner loop. The outer condition sees that <code>foundRow</code> has changed and stops scanning.</p></article>
+<table class="trace-table"><caption>Example search</caption><thead><tr><th scope="col">Row index</th><th scope="col">Values</th><th scope="col">First zero</th></tr></thead><tbody><tr><td>0</td><td>2, 1, 3</td><td>None</td></tr><tr><td>1</td><td>4, 0, 5</td><td>Column index 1</td></tr></tbody></table>
+</div>
+</div>
+</div>
 <aside class="notes" hidden=""><p>Use the matrix from the previous slide. Its first zero is at row index 1, column index 1.</p></aside>
 </section>
-    <section aria-labelledby="title-20" class="slide" data-label="Stop at the first matching cell · 2/2" hidden>
-
-<div class="slide-body"><p class="kicker">Matrix search</p><h2 id="title-20">Stop at the first matching cell · 2/2</h2><div class="grid code-layout"><pre><code>    System.out.printf(<span class="literal">"Row %d, column %d%n"</span>, foundRow + <span class="literal">1</span>, foundCol + <span class="literal">1</span>);
+<section aria-labelledby="title-20" class="slide lesson" data-label="Report a matrix search result" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Matrix search</p>
+<h2 id="title-20">Report a matrix search result</h2><p class="lead">Convert to one-based coordinates only after you know you found a cell.</p>
+</header>
+<div class="grid lesson-grid">
+<div class="visual-stack"><figure class="code-panel">
+<figcaption><span>Display the result</span></figcaption>
+<pre><code><span class="kw">if</span> (foundRow &gt;= <span class="literal">0</span>) {
+    System.out.printf(<span class="literal">"Row %d, column %d%n"</span>,
+        foundRow + <span class="literal">1</span>, foundCol + <span class="literal">1</span>);
 } <span class="kw">else</span> {
     System.out.println(<span class="literal">"No zero found"</span>);
-}</code></pre><div class="stack"><article class="card teal flat"><h3>Store both indexes.</h3><p>The inner break stops only that loop. The outer condition checks whether a row was found.</p></article><p class="takeaway">Part 2 of 2. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
-
+}</code></pre>
+</figure><figure aria-labelledby="position-figure" class="data-figure">
+<figcaption id="position-figure">Translate indexes for display</figcaption>
+<div class="data-pair"><div><span>Saved indexes</span><b>(1, 1)</b></div><span aria-hidden="true">→</span><div class="active-cell"><span>User-facing position</span><b>Row 2, column 2</b></div></div>
+</figure></div>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Check for a saved index</h3><p>When <code>foundRow</code> is still <code>-1</code>, print the missing-result message. Otherwise, add 1 to each index for display.</p></article>
+<table class="trace-table"><caption>Two outcomes</caption><thead><tr><th scope="col">Saved indexes</th><th scope="col">Printed result</th></tr></thead><tbody><tr><td>(1, 1)</td><td>Row 2, column 2</td></tr><tr><td>(−1, −1)</td><td>No zero found</td></tr></tbody></table>
+</div>
+</div>
+</div>
 <aside class="notes" hidden=""><p>Use the matrix from the previous slide. Its first zero is at row index 1, column index 1.</p></aside>
 </section>
-    <section aria-labelledby="title-21" class="slide" data-label="Copy, sort, search, compare, and fill" hidden>
-
-<div class="slide-body"><p class="kicker">Arrays utilities</p><h2 id="title-21">Copy, sort, search, compare, and fill</h2><div class="grid code-layout"><pre><code><span class="kw">int</span>[] numbers = {<span class="literal">7</span>, <span class="literal">2</span>, <span class="literal">9</span>};
+<section aria-labelledby="title-21" class="slide lesson" data-label="Use the Arrays utility methods" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Arrays utilities</p>
+<h2 id="title-21">Use the Arrays utility methods</h2><p class="lead">Copy the data before sorting if you still need the original order.</p>
+</header>
+<div class="grid lesson-grid">
+<figure class="code-panel">
+<figcaption><span>java.util.Arrays</span></figcaption>
+<pre><code><span class="kw">int</span>[] numbers = {<span class="literal">7</span>, <span class="literal">2</span>, <span class="literal">9</span>};
 <span class="kw">int</span>[] sorted = Arrays.copyOf(numbers, numbers.length);
 Arrays.sort(sorted);
 System.out.println(Arrays.toString(sorted));
@@ -306,13 +557,25 @@ System.out.println(Arrays.equals(numbers, sorted));
 
 <span class="kw">int</span>[] placeholders = <span class="kw">new</span> <span class="kw">int</span>[<span class="literal">3</span>];
 Arrays.fill(placeholders, -<span class="literal">1</span>);
-System.out.println(Arrays.toString(placeholders));</code></pre><div class="stack"><article class="card teal flat"><h3>Binary search needs sorted data.</h3><p>Sort the copy to keep the original order. A negative search result means the target is absent.</p></article></div></div></div>
-
+System.out.println(Arrays.toString(placeholders));</code></pre>
+</figure>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Search a sorted array</h3><p><code>binarySearch</code> expects sorted input. A nonnegative result is a matching index, and a negative result means absent.</p></article>
+<table class="trace-table"><caption>Trace the utility calls</caption><thead><tr><th scope="col">Operation</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Sort the copy</td><td><code>[2, 7, 9]</code></td></tr><tr><td>Search for 7</td><td>Found</td></tr><tr><td>Compare to original</td><td>Different order</td></tr><tr><td>Fill three slots</td><td><code>[-1, -1, -1]</code></td></tr></tbody></table>
+</div>
+</div>
+</div>
 <aside class="notes" hidden=""><p>Use import java.util.Arrays. When duplicates exist, binarySearch can return any matching index.</p></aside>
 </section>
-    <section aria-labelledby="title-22" class="slide" data-label="Sort values using comparisons" hidden>
-
-<div class="slide-body"><p class="kicker">Sorting</p><h2 id="title-22">Sort values using comparisons</h2><div class="grid code-layout"><pre><code><span class="kw">int</span>[] numbers = {<span class="literal">7</span>, <span class="literal">2</span>, <span class="literal">9</span>};
+<section aria-labelledby="title-22" class="slide lesson" data-label="Sort values using comparisons" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Sorting</p>
+<h2 id="title-22">Sort values using comparisons</h2><p class="lead">Compare each position with the values that follow it and exchange them when a smaller value appears.</p>
+</header>
+<div class="grid lesson-grid">
+<figure class="code-panel">
+<figcaption><span>Sort in place</span></figcaption>
+<pre><code><span class="kw">int</span>[] numbers = {<span class="literal">7</span>, <span class="literal">2</span>, <span class="literal">9</span>};
 <span class="kw">for</span> (<span class="kw">int</span> i = <span class="literal">0</span>; i &lt; numbers.length - <span class="literal">1</span>; i++) {
     <span class="kw">for</span> (<span class="kw">int</span> j = i + <span class="literal">1</span>; j &lt; numbers.length; j++) {
         <span class="kw">if</span> (numbers[i] &gt; numbers[j]) {
@@ -322,144 +585,203 @@ System.out.println(Arrays.toString(placeholders));</code></pre><div class="stack
         }
     }
 }
-System.out.println(Arrays.toString(numbers));</code></pre><div class="stack"><article class="card teal flat"><h3>Save one value while swapping.</h3><p>When a smaller value appears, exchange it with the current value. After the inner loop, the smallest remaining value is in place.</p></article></div></div></div>
-
+System.out.println(Arrays.toString(numbers));</code></pre>
+</figure>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Keep a temporary value</h3><p>Without <code>temporary</code>, the first assignment would overwrite a value before the exchange is complete.</p></article>
+<table class="trace-table"><caption>Example values 7, 2, 9</caption><thead><tr><th scope="col">Comparison</th><th scope="col">Array after comparison</th></tr></thead><tbody><tr><td>7 and 2</td><td><code>[2, 7, 9]</code></td></tr><tr><td>2 and 9</td><td><code>[2, 7, 9]</code></td></tr><tr><td>7 and 9</td><td><code>[2, 7, 9]</code></td></tr></tbody></table>
+</div>
+</div>
+</div>
 <aside class="notes" hidden=""><p>Trace the first outer pass using 7, 2, 9. The import for this output is java.util.Arrays.</p></aside>
 </section>
-    <section aria-labelledby="title-23" class="slide" data-label="Sort and compare matrix rows" hidden>
-
-<div class="slide-body"><p class="kicker">Arrays utilities</p><h2 id="title-23">Sort and compare matrix rows</h2><div class="grid code-layout"><pre><code><span class="kw">int</span>[][] scores = {{<span class="literal">6</span>, <span class="literal">2</span>}, {<span class="literal">1</span>, <span class="literal">4</span>}};
+<section aria-labelledby="title-23" class="slide lesson" data-label="Sort and compare matrix rows" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Arrays utilities</p>
+<h2 id="title-23">Sort and compare matrix rows</h2><p class="lead">Sort one inner array at a time and compare values across the whole matrix.</p>
+</header>
+<div class="grid lesson-grid">
+<figure class="code-panel">
+<figcaption><span>Arrays with a nested structure</span></figcaption>
+<pre><code><span class="kw">int</span>[][] scores = {{<span class="literal">6</span>, <span class="literal">2</span>}, {<span class="literal">1</span>, <span class="literal">4</span>}};
 <span class="kw">for</span> (<span class="kw">int</span>[] row : scores) {
     Arrays.sort(row);
 }
 <span class="kw">int</span>[][] expected = {{<span class="literal">2</span>, <span class="literal">6</span>}, {<span class="literal">1</span>, <span class="literal">4</span>}};
 System.out.println(Arrays.deepToString(scores));
-System.out.println(Arrays.deepEquals(scores, expected));</code></pre><div class="stack"><article class="card teal flat"><h3>Use deep operations for nested arrays.</h3><p>Sorting a row updates that inner array. Compare matrix values with deepEquals.</p></article></div></div></div>
-
+System.out.println(Arrays.deepEquals(scores, expected));</code></pre>
+</figure>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Compare nested content</h3><p><code>deepEquals</code> checks values within rows. <code>deepToString</code> shows them in a readable form.</p></article>
+<table class="trace-table"><caption>Row-level result</caption><thead><tr><th scope="col">Row</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><td>0</td><td><code>[6, 2]</code></td><td><code>[2, 6]</code></td></tr><tr><td>1</td><td><code>[1, 4]</code></td><td><code>[1, 4]</code></td></tr></tbody></table>
+</div>
+</div>
+</div>
 <aside class="notes" hidden=""><p>Use import java.util.Arrays. To fill a matrix or make an independent copy, process each row separately.</p></aside>
 </section>
-    <section aria-labelledby="title-24" class="slide" data-label="Put menu state and reports together · 1/5" hidden>
-
-<div class="slide-body"><p class="kicker">Worked program</p><h2 id="title-24">Put menu state and reports together · 1/5</h2><div class="grid code-layout"><pre><code><span class="kw">import</span> java.util.Scanner;
+<section aria-labelledby="title-24" class="slide lesson" data-label="Keep menu state outside the loop" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Worked program</p>
+<h2 id="title-24">Keep menu state outside the loop</h2><p class="lead">The locker tracker creates the array once so an update survives later menu choices.</p>
+</header>
+<div class="grid lesson-grid">
+<figure class="code-panel">
+<figcaption><span>LockerTracker.java · Set up state</span> <a href="code-review.md">Full program ↗</a></figcaption>
+<pre><code><span class="kw">import</span> java.util.Scanner;
 
 <span class="kw">public</span> <span class="kw">class</span> LockerTracker {
     <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> main(String[] args) {
         Scanner input = <span class="kw">new</span> Scanner(System.in);
         <span class="kw">int</span>[] lockers = <span class="kw">new</span> <span class="kw">int</span>[<span class="literal">4</span>];
-        <span class="kw">int</span> choice;
-
-        <span class="kw">do</span> {
-            System.out.println(<span class="literal">"1. List lockers"</span>);
-            System.out.println(<span class="literal">"2. Change locker status"</span>);</code></pre><div class="stack"><article class="card teal flat"><h3>Keep the array outside the menu.</h3><p>A report starts its counters fresh. A valid update persists into the next menu iteration.</p></article><p class="takeaway">Part 1 of 5. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
-
+        <span class="kw">int</span> choice;</code></pre>
+</figure>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Know the starting state</h3><p>A new <code>int[4]</code> starts with four zeros. In this program a zero means free and a one means in use.</p></article>
+<table class="trace-table"><caption>Initial locker state</caption><thead><tr><th scope="col">Locker</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead><tbody><tr><td>Value</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Status</td><td>Free</td><td>Free</td><td>Free</td><td>Free</td></tr></tbody></table>
+</div>
+</div>
+</div>
 <aside class="notes" hidden=""><p>Walk through the locker tracker in sequence. Show the full runnable program from the Markdown link.</p></aside>
 </section>
-    <section aria-labelledby="title-25" class="slide" data-label="Put menu state and reports together · 2/5" hidden>
-
-<div class="slide-body"><p class="kicker">Worked program</p><h2 id="title-25">Put menu state and reports together · 2/5</h2><div class="grid code-layout"><pre><code>            System.out.println(<span class="literal">"0. Exit"</span>);
-            choice = input.nextInt();
-
-            <span class="kw">switch</span> (choice) {
-                <span class="kw">case</span> <span class="literal">1</span>: {
-                    <span class="kw">int</span> free = <span class="literal">0</span>;
-                    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="literal">0</span>; i &lt; lockers.length; i++) {
-                        String status = lockers[i] == <span class="literal">0</span> ? <span class="literal">"Free"</span> : <span class="literal">"In use"</span>;
-                        System.out.println((i + <span class="literal">1</span>) + <span class="literal">". "</span> + status);
-                        <span class="kw">if</span> (lockers[i] == <span class="literal">0</span>) {
-                            free++;</code></pre><div class="stack"><article class="card teal flat"><h3>Keep the array outside the menu.</h3><p>A report starts its counters fresh. A valid update persists into the next menu iteration.</p></article><p class="takeaway">Part 2 of 5. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
-
-<aside class="notes" hidden=""><p>Walk through the locker tracker in sequence. Show the full runnable program from the Markdown link.</p></aside>
-</section>
-    <section aria-labelledby="title-26" class="slide" data-label="Put menu state and reports together · 3/5" hidden>
-
-<div class="slide-body"><p class="kicker">Worked program</p><h2 id="title-26">Put menu state and reports together · 3/5</h2><div class="grid code-layout"><pre><code>                        }
-                    }
-                    System.out.println(<span class="literal">"Free lockers: "</span> + free);
-                    <span class="kw">break</span>;
-                }
-                <span class="kw">case</span> <span class="literal">2</span>: {
-                    System.out.print(<span class="literal">"Locker number: "</span>);
-                    <span class="kw">int</span> number = input.nextInt();
-                    <span class="kw">if</span> (number &lt; <span class="literal">1</span> || number &gt; lockers.length) {
-                        System.out.println(<span class="literal">"Invalid locker"</span>);
-                        <span class="kw">break</span>;</code></pre><div class="stack"><article class="card teal flat"><h3>Keep the array outside the menu.</h3><p>A report starts its counters fresh. A valid update persists into the next menu iteration.</p></article><p class="takeaway">Part 3 of 5. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
-
-<aside class="notes" hidden=""><p>Walk through the locker tracker in sequence. Show the full runnable program from the Markdown link.</p></aside>
-</section>
-    <section aria-labelledby="title-27" class="slide" data-label="Put menu state and reports together · 4/5" hidden>
-
-<div class="slide-body"><p class="kicker">Worked program</p><h2 id="title-27">Put menu state and reports together · 4/5</h2><div class="grid code-layout"><pre><code>                    }
-
-                    System.out.print(<span class="literal">"0 = Free, 1 = In use: "</span>);
-                    <span class="kw">int</span> status = input.nextInt();
-                    <span class="kw">while</span> (status &lt; <span class="literal">0</span> || status &gt; <span class="literal">1</span>) {
-                        System.out.print(<span class="literal">"Enter 0 or 1: "</span>);
-                        status = input.nextInt();
-                    }
-                    lockers[number - <span class="literal">1</span>] = status;
-                    <span class="kw">break</span>;
-                }</code></pre><div class="stack"><article class="card teal flat"><h3>Keep the array outside the menu.</h3><p>A report starts its counters fresh. A valid update persists into the next menu iteration.</p></article><p class="takeaway">Part 4 of 5. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
-
-<aside class="notes" hidden=""><p>Walk through the locker tracker in sequence. Show the full runnable program from the Markdown link.</p></aside>
-</section>
-    <section aria-labelledby="title-28" class="slide" data-label="Put menu state and reports together · 5/5" hidden>
-
-<div class="slide-body"><p class="kicker">Worked program</p><h2 id="title-28">Put menu state and reports together · 5/5</h2><div class="grid code-layout"><pre><code>                <span class="kw">case</span> <span class="literal">0</span>:
-                    System.out.println(<span class="literal">"Goodbye"</span>);
-                    <span class="kw">break</span>;
-                <span class="kw">default</span>:
-                    System.out.println(<span class="literal">"Invalid choice"</span>);
-            }
-        } <span class="kw">while</span> (choice != <span class="literal">0</span>);
-
-        input.close();
+<section aria-labelledby="title-25" class="slide lesson" data-label="List and count free lockers" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Worked program</p>
+<h2 id="title-25">List and count free lockers</h2><p class="lead">Recalculate the report from the current array whenever the user selects the list option.</p>
+</header>
+<div class="grid lesson-grid">
+<figure class="code-panel">
+<figcaption><span>LockerTracker.java · Report</span> <a href="code-review.md">Full program ↗</a></figcaption>
+<pre><code><span class="kw">int</span> free = <span class="literal">0</span>;
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="literal">0</span>; i &lt; lockers.length; i++) {
+    String status = lockers[i] == <span class="literal">0</span> ? <span class="literal">"Free"</span> : <span class="literal">"In use"</span>;
+    System.out.println((i + <span class="literal">1</span>) + <span class="literal">". "</span> + status);
+    <span class="kw">if</span> (lockers[i] == <span class="literal">0</span>) {
+        free++;
     }
-}</code></pre><div class="stack"><article class="card teal flat"><h3>Keep the array outside the menu.</h3><p>A report starts its counters fresh. A valid update persists into the next menu iteration.</p></article><p class="takeaway">Part 5 of 5. <a href="code-review.md">Open the full example</a>.</p></div></div></div>
-
+}
+System.out.println(<span class="literal">"Free lockers: "</span> + free);
+<span class="kw">break</span>;</code></pre>
+</figure>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Reset the report counter</h3><p><code>free</code> starts at zero every time this case runs. Running the report twice with the same data gives the same result.</p></article>
+<table class="trace-table"><caption>Example state 0, 1, 0, 1</caption><thead><tr><th scope="col">Locker status</th><th scope="col">Count</th></tr></thead><tbody><tr><td>Free</td><td>2</td></tr><tr><td>In use</td><td>2</td></tr></tbody></table>
+</div>
+</div>
+</div>
 <aside class="notes" hidden=""><p>Walk through the locker tracker in sequence. Show the full runnable program from the Markdown link.</p></aside>
 </section>
-    <section aria-labelledby="title-29" class="slide" data-label="Trace once, then run the code" hidden>
+<section aria-labelledby="title-26" class="slide lesson" data-label="Validate the number before indexing" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Worked program</p>
+<h2 id="title-26">Validate the number before indexing</h2><p class="lead">A locker number uses 1-based labels. The backing array uses 0-based positions.</p>
+</header>
+<div class="grid lesson-grid">
+<figure class="code-panel">
+<figcaption><span>LockerTracker.java · Validate locker number</span> <a href="code-review.md">Full program ↗</a></figcaption>
+<pre><code>System.out.print(<span class="literal">"Locker number: "</span>);
+<span class="kw">int</span> number = input.nextInt();
+<span class="kw">if</span> (number &lt; <span class="literal">1</span> || number &gt; lockers.length) {
+    System.out.println(<span class="literal">"Invalid locker"</span>);
+    <span class="kw">break</span>;
+}</code></pre>
+</figure>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Leave before accessing a bad index</h3><p>A number below <code>1</code> or above <code>lockers.length</code> exits this case before the array is accessed.</p></article>
+<table class="trace-table"><caption>Four lockers</caption><thead><tr><th scope="col">Entered number</th><th scope="col">Action</th></tr></thead><tbody><tr><td>0</td><td>Print error</td></tr><tr><td>1</td><td>Use index 0</td></tr><tr><td>4</td><td>Use index 3</td></tr><tr><td>5</td><td>Print error</td></tr></tbody></table>
+</div>
+</div>
+</div>
+<aside class="notes" hidden=""><p>Walk through the locker tracker in sequence. Show the full runnable program from the Markdown link.</p></aside>
+</section>
+<section aria-labelledby="title-27" class="slide lesson" data-label="Validate the status and save it" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Worked program</p>
+<h2 id="title-27">Validate the status and save it</h2><p class="lead">Allow only 0 or 1, then update the selected array element.</p>
+</header>
+<div class="grid lesson-grid">
+<figure class="code-panel">
+<figcaption><span>LockerTracker.java · Save the update</span> <a href="code-review.md">Full program ↗</a></figcaption>
+<pre><code>System.out.print(<span class="literal">"0 = Free, 1 = In use: "</span>);
+<span class="kw">int</span> status = input.nextInt();
+<span class="kw">while</span> (status &lt; <span class="literal">0</span> || status &gt; <span class="literal">1</span>) {
+    System.out.print(<span class="literal">"Enter 0 or 1: "</span>);
+    status = input.nextInt();
+}
+lockers[number - <span class="literal">1</span>] = status;
+<span class="kw">break</span>;</code></pre>
+</figure>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Only one assignment changes state</h3><p><code>lockers[number - 1] = status</code> updates the locker after both inputs are valid.</p></article>
+<table class="trace-table"><caption>Change locker 2</caption><thead><tr><th scope="col">Input</th><th scope="col">Result</th></tr></thead><tbody><tr><td>9</td><td>Reject and ask again</td></tr><tr><td>1</td><td>Set index 1 to 1</td></tr><tr><td>Next report</td><td>Only three lockers are free</td></tr></tbody></table>
+</div>
+</div>
+</div>
+<aside class="notes" hidden=""><p>Walk through the locker tracker in sequence. Show the full runnable program from the Markdown link.</p></aside>
+</section>
+<section aria-labelledby="title-28" class="slide lesson" data-label="Exit the menu cleanly" hidden="">
+<div class="slide-body">
+<header class="lesson-heading"><p class="kicker">Worked program</p>
+<h2 id="title-28">Exit the menu cleanly</h2><p class="lead">After the switch, use the same choice to decide whether the loop starts again.</p>
+</header>
+<div class="grid lesson-grid">
+<figure class="code-panel">
+<figcaption><span>LockerTracker.java · Exit or repeat</span> <a href="code-review.md">Full program ↗</a></figcaption>
+<pre><code><span class="kw">case</span> <span class="literal">0</span>:
+            System.out.println(<span class="literal">"Goodbye"</span>);
+            <span class="kw">break</span>;
+        <span class="kw">default</span>:
+            System.out.println(<span class="literal">"Invalid choice"</span>);
+    }
+} <span class="kw">while</span> (choice != <span class="literal">0</span>);
 
-<div class="slide-body"><p class="kicker">Final checks</p><h2 id="title-29">Trace once, then run the code</h2><div class="grid two"><article class="card teal"><h3>Check the data</h3><p>Try one normal case and one boundary case. Track the value at each index.</p></article><article class="card cyan"><h3>Check the state</h3><p>Run a report twice with the same data, then update one value and check it again.</p></article></div><p class="takeaway"><a href="study-guide.html">Return to the Final Exam Study Guide</a> or open the <a href="code-review.md">full Markdown review</a>.</p></div>
-
+input.close();</code></pre>
+</figure>
+<div class="lesson-aside">
+<article class="card flat teal"><h3>Close the scanner after the loop</h3><p>The exit choice prints a farewell and makes <code>choice != 0</code> false. An unrecognized choice prints an error and repeats.</p></article>
+<table class="trace-table"><caption>End-of-loop outcomes</caption><thead><tr><th scope="col">Choice</th><th scope="col">Result</th></tr></thead><tbody><tr><td>0</td><td>Stop and close input</td></tr><tr><td>9</td><td>Show error and repeat</td></tr></tbody></table>
+</div>
+</div>
+</div>
+<aside class="notes" hidden=""><p>Walk through the locker tracker in sequence. Show the full runnable program from the Markdown link.</p></aside>
+</section>
+<section aria-labelledby="title-29" class="slide editorial" data-label="Trace once, then run the code" hidden="">
+<div class="slide-body"><p class="kicker">Final checks</p><h2 id="title-29">Trace once, then run the code</h2><div class="grid two"><article class="card teal"><h3>Check the data</h3><p>Try one normal case and one boundary case. Track the value at each index.</p></article><article class="card cyan"><h3>Check the state</h3><p>Run a report twice with the same data, then update one value and check it again.</p></article></div><p class="callout">Use the <a href="study-guide.html">Study Guide</a> to choose what to revisit, or the <a href="code-review.md">Markdown review</a> for the complete Java examples.</p></div>
 <aside class="notes" hidden=""><p>Choose a failing edge case from a classroom example and have students explain the fix before running it.</p></aside>
 </section>
-
-    <footer class="deck-footer" aria-label="Presentation controls">
-      <div class="footer-tools">
-        <a href="../index.html#final-exam">Course home</a>
-        <a href="code-review.md">Markdown</a>
-        <button type="button" id="presenter">Presenter</button>
-        <button type="button" data-dialog="help" aria-label="Presentation help" title="Help (?)">?</button>
-      </div>
-      <div class="footer-nav">
-        <button type="button" id="previous" aria-label="Previous slide" title="Previous">←</button>
-        <button type="button" id="position" data-dialog="overview" aria-label="Open slide overview">1 / 29</button>
-        <button type="button" id="next" aria-label="Next slide" title="Next">→</button>
-        <button type="button" id="fullscreen" aria-label="Toggle fullscreen" title="Fullscreen (F)">⛶</button>
-      </div>
-    </footer>
-    <div class="progress" role="progressbar" aria-label="Slide progress" aria-valuemin="1" aria-valuemax="29" aria-valuenow="1"></div>
-    <span class="sr-only" id="announcement" aria-live="polite"></span>
+<footer aria-label="Presentation controls" class="deck-footer">
+<div class="footer-tools">
+<a href="../index.html#final-exam">Course home</a>
+<a href="code-review.md">Markdown</a>
+<button id="presenter" type="button">Presenter</button>
+<button aria-label="Presentation help" data-dialog="help" title="Help (?)" type="button">?</button>
+</div>
+<div class="footer-nav">
+<button aria-label="Previous slide" id="previous" title="Previous" type="button">←</button>
+<button aria-label="Open slide overview" data-dialog="overview" id="position" type="button">1 / 29</button>
+<button aria-label="Next slide" id="next" title="Next" type="button">→</button>
+<button aria-label="Toggle fullscreen" id="fullscreen" title="Fullscreen (F)" type="button">⛶</button>
+</div>
+</footer>
+<div aria-label="Slide progress" aria-valuemax="29" aria-valuemin="1" aria-valuenow="1" class="progress" role="progressbar"></div>
+<span aria-live="polite" class="sr-only" id="announcement"></span>
 </main>
-
-<dialog id="overview" aria-labelledby="overview-title">
-  <header><h2 id="overview-title">Slide Overview</h2><form method="dialog"><button aria-label="Close overview">×</button></form></header>
-  <nav aria-label="Go to slide"><ol id="slide-links"></ol></nav>
+<dialog aria-labelledby="overview-title" id="overview">
+<header><h2 id="overview-title">Slide Overview</h2><form method="dialog"><button aria-label="Close overview">×</button></form></header>
+<nav aria-label="Go to slide"><ol id="slide-links"></ol></nav>
 </dialog>
-<dialog id="notes-fallback" aria-labelledby="notes-title">
-  <header><h2 id="notes-title">Presenter Notes</h2><form method="dialog"><button aria-label="Close notes">×</button></form></header>
-  <div id="notes-fallback-content"></div>
+<dialog aria-labelledby="notes-title" id="notes-fallback">
+<header><h2 id="notes-title">Presenter Notes</h2><form method="dialog"><button aria-label="Close notes">×</button></form></header>
+<div id="notes-fallback-content"></div>
 </dialog>
-<dialog id="help" aria-labelledby="help-title">
-  <header><h2 id="help-title">Presentation Controls</h2><form method="dialog"><button aria-label="Close help">×</button></form></header>
-  <dl>
-    <dt>Next slide</dt><dd>Click or tap the slide, swipe left, or press →, ↓, Page Down, or Space.</dd>
-    <dt>Previous slide</dt><dd>Swipe right or press ←, ↑, Page Up, or Shift + Space.</dd>
-    <dt>Jump</dt><dd>Click the slide number or press O. Home and End jump to the first and last slides.</dd>
-    <dt>Presenter window</dt><dd>Press N for synchronized notes and navigation.</dd>
-    <dt>Fullscreen</dt><dd>Press F to toggle. Press Escape to exit fullscreen or close a dialog.</dd>
-  </dl>
+<dialog aria-labelledby="help-title" id="help">
+<header><h2 id="help-title">Presentation Controls</h2><form method="dialog"><button aria-label="Close help">×</button></form></header>
+<dl>
+<dt>Next slide</dt><dd>Click or tap the slide, swipe left, or press →, ↓, Page Down, or Space.</dd>
+<dt>Previous slide</dt><dd>Swipe right or press ←, ↑, Page Up, or Shift + Space.</dd>
+<dt>Jump</dt><dd>Click the slide number or press O. Home and End jump to the first and last slides.</dd>
+<dt>Presenter window</dt><dd>Press N for synchronized notes and navigation.</dd>
+<dt>Fullscreen</dt><dd>Press F to toggle. Press Escape to exit fullscreen or close a dialog.</dd>
+</dl>
 </dialog>
 </body>
 </html>
