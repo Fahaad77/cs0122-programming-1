@@ -60,7 +60,8 @@ function render() {
     if (index === slideNumber) link.setAttribute("aria-current", "step");
     else link.removeAttribute("aria-current");
   });
-  announcement.textContent = `Slide ${slideNumber + 1}, ${activeSlide.dataset.label}. Reveal ${revealCount} of ${currentBuilds.length}.`;
+  const revealStatus = currentBuilds.length ? ` Reveal ${revealCount} of ${currentBuilds.length}.` : "";
+  announcement.textContent = `Slide ${slideNumber + 1}, ${activeSlide.dataset.label}.${revealStatus}`;
   previousButton.disabled = slideNumber === 0 && revealCount === 0;
   nextButton.disabled = slideNumber === slides.length - 1 && revealCount === currentBuilds.length;
   nextButton.setAttribute("aria-label", revealCount < currentBuilds.length ? "Reveal next item" : "Next slide");
@@ -119,7 +120,9 @@ function renderPresenter() {
   if (fallback.open) fallback.querySelector("#notes-fallback-content").replaceChildren(notes.firstElementChild.cloneNode(true));
   if (!presenterWindow || presenterWindow.closed) return;
   presenterView.heading.textContent = document.getElementById(slide.getAttribute("aria-labelledby")).textContent;
-  presenterView.status.textContent = `Slide ${slideNumber + 1} / ${slides.length} · Reveal ${revealCount} / ${builds[slideNumber].length}`;
+  const totalBuilds = builds[slideNumber].length;
+  const revealStatus = totalBuilds ? ` · Reveal ${revealCount} / ${totalBuilds}` : "";
+  presenterView.status.textContent = `Slide ${slideNumber + 1} / ${slides.length}${revealStatus}`;
   presenterView.notes.replaceChildren(notes.firstElementChild.cloneNode(true));
   presenterView.previous.disabled = previousButton.disabled;
   presenterView.next.disabled = nextButton.disabled;
